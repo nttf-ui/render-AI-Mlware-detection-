@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html class="dark" lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Sentinel AI â€” User Profile</title>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-card {
+            background: rgba(15, 23, 42, 0.6);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        .glow-cyan {
+            box-shadow: 0 0 15px rgba(34, 211, 238, 0.3);
+        }
+        .glow-green {
+            box-shadow: 0 0 15px rgba(74, 222, 128, 0.3);
+        }
+    </style>
+
+<style>
+  .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+  .glow-primary { filter: drop-shadow(0 0 8px rgba(0,210,255,0.4)); }
+  .glow-secondary { filter: drop-shadow(0 0 12px rgba(57,255,20,0.5)); }
+  .glass-card, .glass-panel { background: rgba(49,53,63,0.6); backdrop-filter: blur(12px); }
+  .pulse-secondary { animation: pulse-green 2s ease-in-out infinite; }
+  .neon-glow-primary { box-shadow: 0 0 15px rgba(0,210,255,0.3); }
+  .surface-container { background: rgba(28,31,41,0.8); }
+  .no-scrollbar::-webkit-scrollbar { display: none; }
+  .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  .custom-scrollbar::-webkit-scrollbar { width: 4px; }
+  .custom-scrollbar::-webkit-scrollbar-track { background: transparent; }
+  .custom-scrollbar::-webkit-scrollbar-thumb { background: rgba(165,231,255,0.2); border-radius: 2px; }
+  @keyframes pulse-green { 0%,100%{opacity:1;} 50%{opacity:0.4;} }
+  body { background: #0f131c; color: #dfe2ef; }
+  nav::-webkit-scrollbar { width: 3px; }
+  nav::-webkit-scrollbar-thumb { background: rgba(165,231,255,0.1); border-radius: 2px; }
+</style>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="tailwind.css"/>
+</head>
+<body class="bg-[#0f131c] text-[#dfe2ef] font-['Inter'] overflow-x-hidden">
+
+<aside class="h-screen w-64 fixed left-0 top-0 bg-[#181b25] flex flex-col py-6 shadow-[32px_0px_64px_rgba(0,0,0,0.4)] z-50">
+  <div class="px-6 mb-6">
+    <div class="flex items-center gap-3">
+      <div class="w-9 h-9 rounded-lg bg-gradient-to-br from-[#00d2ff] to-[#a5e7ff] flex items-center justify-center">
+        <img src="icons/icon48.png" alt="Sentinel AI Logo" class="w-5 h-5 object-contain"/>
+      </div>
+      <div class="flex flex-col">
+        <span class="text-xl font-bold tracking-tighter text-[#a5e7ff]">Sentinel AI</span>
+        <span class="text-[9px] font-medium tracking-tight text-[#dfe2ef] opacity-50 uppercase">AI Powered Malware Detection</span>
+      </div>
+    </div>
+  </div>
+  <nav class="flex-1 px-4 space-y-0.5 overflow-y-auto">
+    <a class="flex items-center gap-3 px-4 py-3 text-[#dfe2ef] opacity-70 hover:bg-[#31353f] hover:text-[#00d2ff] transition-all duration-300 font-['Inter'] text-sm font-medium tracking-tight" href="dashboard.html"><span class="material-symbols-outlined" >dashboard</span>Dashboard</a>
+<a class="flex items-center gap-3 px-4 py-3 text-[#dfe2ef] opacity-70 hover:bg-[#31353f] hover:text-[#00d2ff] transition-all duration-300 font-['Inter'] text-sm font-medium tracking-tight" href="scan.html"><span class="material-symbols-outlined" >biotech</span>Scan</a>
+<a class="flex items-center gap-3 px-4 py-3 text-[#dfe2ef] opacity-70 hover:bg-[#31353f] hover:text-[#00d2ff] transition-all duration-300 font-['Inter'] text-sm font-medium tracking-tight" href="reports.html"><span class="material-symbols-outlined" >analytics</span>Reports</a>
+<a class="flex items-center gap-3 px-4 py-3 text-[#dfe2ef] opacity-70 hover:bg-[#31353f] hover:text-[#00d2ff] transition-all duration-300 font-['Inter'] text-sm font-medium tracking-tight" href="ads_tracker.html"><span class="material-symbols-outlined" >target</span>Ads & Trackers</a>
+<a class="flex items-center gap-3 px-4 py-3 text-[#dfe2ef] opacity-70 hover:bg-[#31353f] hover:text-[#00d2ff] transition-all duration-300 font-['Inter'] text-sm font-medium tracking-tight" href="download_protection.html"><span class="material-symbols-outlined" >download</span>Downloads</a>
+<a class="flex items-center gap-3 px-4 py-3 text-[#dfe2ef] opacity-70 hover:bg-[#31353f] hover:text-[#00d2ff] transition-all duration-300 font-['Inter'] text-sm font-medium tracking-tight" href="settings.html"><span class="material-symbols-outlined" >settings</span>Settings</a>
+  </nav>
+  <div class="px-4 mt-4 space-y-2">
+    <a href="scan.html" class="block w-full py-2.5 text-center bg-[#00d2ff] text-[#003543] font-bold text-xs uppercase tracking-widest rounded-lg hover:brightness-110 transition-all" style="filter: drop-shadow(0 0 8px rgba(0,210,255,0.4))">
+      Quick Scan
+    </a>
+</div>
+</aside>
+
+
+<header class="fixed top-0 right-0 left-64 h-16 bg-[#0f131c]/70 backdrop-blur-xl flex items-center justify-between px-8 z-40 border-b border-white/5">
+  <div class="flex items-center gap-5">
+    <div class="flex items-center gap-2">
+      <div class="relative flex items-center justify-center">
+        <div class="absolute w-4 h-4 bg-[#2ae500]/20 rounded-full animate-ping"></div>
+        <div class="w-2 h-2 bg-[#2ae500] rounded-full"></div>
+      </div>
+      <span class="font-['Inter'] text-xs font-semibold uppercase tracking-widest text-[#39ff14]" style="filter: drop-shadow(0 0 8px rgba(57,255,20,0.4))">System Protected</span>
+    </div>
+  </div>
+  <div class="flex items-center gap-4">
+    <a href="user_profile.html" class="flex items-center gap-3 hover:opacity-80 transition-opacity">
+      <div class="text-right">
+        <p class="text-[10px] font-bold text-[#dfe2ef] uppercase tracking-tight">User Name</p>
+</div>
+      <img id="profile-avatar-header" alt="User Profile" class="w-8 h-8 rounded-full border border-[#a5e7ff]/20" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBEISmN5VzpVsk0H2PZn3uT0LQS469wQho7fb569QMsQyoipUxOsQ5NEF3RpclG1dBoSu24j95O8zRFyMLhtQk-pkYxmwXzv_kBjcRLp2YaFMGl5YctEpHEOIM8kMVpionidxIJiYaAsHerAsPJllTXcQ9aBr07WSkbdJkOK8GaEO3MT7fgXGOA1uNE3BF6a9ooLpdm5W1bu0tMR7I7EUpnsNmu-GAmQKbwPPDtYa9RJ_xRkQVXGyNfoeYdEGR8t8WdmgjPvDlwsXQ"/>
+    </a>
+  </div>
+</header>
+
+
+<!-- TopNavBar from Shared Components -->
+
+<!-- SideNavBar from Shared Components -->
+
+<!-- Main Content Canvas -->
+<main class="lg:ml-64 pt-24 pb-12 px-6 md:px-10 max-w-7xl mx-auto">
+<!-- Header Section -->
+<header class="mb-10">
+<h1 class="text-4xl font-extrabold tracking-tight text-white mb-2">User Profile</h1>
+<p class="text-slate-400 text-lg">Manage your account and security preferences</p>
+</header>
+<!-- Bento Grid Layout -->
+<div class="grid grid-cols-1 md:grid-cols-12 gap-6">
+<!-- Profile Card -->
+<div class="md:col-span-8 glass-card rounded-2xl p-8 flex flex-col sm:flex-row items-center gap-8 border-cyan-500/10">
+<div class="relative">
+<div class="w-32 h-32 rounded-full border-4 border-cyan-500/30 p-1">
+<img id="profile-avatar-main" alt="User Profile" class="w-full h-full rounded-full object-cover" data-alt="Professional profile photo of a man in his 30s, modern tech aesthetic, deep navy background with glowing cyan rim light" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDryGJKouGomZjF2_EWu-BcKxF25yWC3bxX9buZfbeIIXi2fjo2i7FcbVoMYYcs5tLK93JkHqipZoBVvXoopDW_xAvO5wP2_WwkrUoR2XaSkPjkAkEDyd69C8m6rf4UQKr5Gv5SAAs1kvLii_FptwO7Yy-jre2h1DQJOMckkg4yl5pT7cOfxq5y-zLSoqRRTZ85Sky0SEKofU5TZRmOZWrq79dBAwQv5T4CJd5e5arcoqsNVFacQZou7jJra83YYJ3niYsF7y-eJg8"/>
+</div>
+<div class="absolute bottom-1 right-1 bg-slate-950 p-1.5 rounded-full border border-cyan-500/50">
+<span class="material-symbols-outlined text-cyan-400 text-sm" style="font-variation-settings: 'FILL' 1;">verified</span>
+</div>
+</div>
+<div class="flex-1 text-center sm:text-left">
+<div class="flex flex-col sm:flex-row sm:items-center gap-3 mb-2">
+<h2 id="profile-name" class="text-3xl font-bold text-white">Vinay P</h2>
+<span class="inline-flex items-center gap-1.5 px-3 py-1 bg-accent-success/10 text-accent-success text-xs font-bold rounded-full border border-accent-success/20 glow-green">
+<span class="w-1.5 h-1.5 rounded-full bg-accent-success"></span>
+                            Protected
+                        </span>
+</div>
+<p id="profile-email" class="text-slate-400 font-mono text-sm mb-4">vinay.p@sentinel-ai.sys</p>
+</div>
+<div class="flex flex-col gap-3 w-full sm:w-auto">
+<button id="edit-profile-btn" class="px-6 py-2.5 bg-cyan-600 hover:bg-cyan-500 text-white font-bold rounded-xl transition-all shadow-lg shadow-cyan-900/40 text-sm active:scale-95">
+                        Edit Profile
+                    </button>
+<button id="profile-login-btn" class="px-6 py-2.5 bg-gradient-to-r from-[#00d2ff] to-[#7b2ff7] text-white font-bold rounded-xl transition-all shadow-lg text-sm active:scale-95">
+                        Sign In / Sign Up
+                    </button>
+<button id="profile-logout-btn" class="px-6 py-2.5 bg-white/5 hover:bg-white/10 text-slate-300 font-bold rounded-xl transition-all border border-white/10 text-sm active:scale-95">
+                        Logout
+                    </button>
+</div>
+</div>
+<!-- Security Score Panel -->
+<div class="md:col-span-4 glass-card rounded-2xl p-8 flex flex-col items-center justify-center text-center border-cyan-500/10">
+<h3 class="text-slate-300 font-bold mb-6 self-start uppercase tracking-widest text-xs">Security Score</h3>
+<div class="relative w-40 h-40 flex items-center justify-center mb-6">
+<svg class="w-full h-full transform -rotate-90">
+<circle class="text-slate-800" cx="80" cy="80" fill="transparent" r="70" stroke="currentColor" stroke-width="10"></circle>
+<circle class="text-cyan-500" cx="80" cy="80" fill="transparent" r="70" stroke="currentColor" stroke-dasharray="440" stroke-dashoffset="35" stroke-linecap="round" stroke-width="10"></circle>
+</svg>
+<div class="absolute flex flex-col items-center">
+<span class="text-4xl font-black text-white">92%</span>
+<span class="text-[10px] text-cyan-400 font-mono tracking-tighter">OPTIMIZED</span>
+</div>
+</div>
+<p class="text-sm text-slate-400">Your account security is 12% higher than the global average.</p>
+</div>
+<!-- Security Badge System -->
+<div class="md:col-span-4 glass-card rounded-2xl p-6 border-cyan-500/10">
+<h3 class="text-slate-300 font-bold mb-6 uppercase tracking-widest text-xs">Acheivements &amp; Badges</h3>
+<div class="space-y-4">
+<div class="flex items-center gap-4 p-3 bg-cyan-500/10 rounded-xl border border-cyan-500/20">
+<div class="w-12 h-12 rounded-lg bg-cyan-500/20 flex items-center justify-center">
+<span class="material-symbols-outlined text-cyan-400 text-3xl" style="font-variation-settings: 'FILL' 1;">military_tech</span>
+</div>
+<div>
+<p class="text-sm font-bold text-cyan-100">Advanced Protected</p>
+<p class="text-[10px] text-cyan-400/70 font-mono">ACTIVE STATUS</p>
+</div>
+</div>
+<div class="flex items-center gap-4 p-3 bg-white/5 rounded-xl border border-white/5 grayscale opacity-60">
+<div class="w-12 h-12 rounded-lg bg-slate-800 flex items-center justify-center">
+<span class="material-symbols-outlined text-slate-400 text-3xl">verified_user</span>
+</div>
+<div>
+<p class="text-sm font-bold text-slate-300">Safe User</p>
+<p class="text-[10px] text-slate-500 font-mono">UNLOCK AT 15K BLOCKS</p>
+</div>
+</div>
+<div class="flex items-center gap-4 p-3 bg-white/5 rounded-xl border border-white/5">
+<div class="w-12 h-12 rounded-lg bg-green-500/20 flex items-center justify-center">
+<span class="material-symbols-outlined text-green-400 text-3xl" style="font-variation-settings: 'FILL' 1;">new_releases</span>
+</div>
+<div>
+<p class="text-sm font-bold text-slate-300">Beginner</p>
+<p class="text-[10px] text-green-500/70 font-mono">AWARDED 02.14.24</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Activity Summary -->
+<div class="md:col-span-8 glass-card rounded-2xl p-6 border-cyan-500/10">
+<div class="flex justify-between items-center mb-8">
+<h3 class="text-slate-300 font-bold uppercase tracking-widest text-xs">Activity Summary</h3>
+<select class="bg-white/5 border-none text-[10px] font-mono text-cyan-400 focus:ring-0 rounded">
+<option>LAST 30 DAYS</option>
+<option>LAST 7 DAYS</option>
+</select>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-6 mb-8">
+<div class="p-6 bg-slate-900/60 rounded-2xl border border-white/5">
+<div class="flex justify-between items-start mb-4">
+<div class="p-2 bg-red-500/10 rounded-lg">
+<span class="material-symbols-outlined text-red-400">dangerous</span>
+</div>
+<span class="text-[10px] font-mono text-accent-success">+14% vs LY</span>
+</div>
+<p id="profile-threats-blocked" class="text-2xl font-black text-white">0</p>
+<p class="text-xs text-slate-500 font-semibold">Threats Blocked</p>
+</div>
+<div class="p-6 bg-slate-900/60 rounded-2xl border border-white/5">
+<div class="flex justify-between items-start mb-4">
+<div class="p-2 bg-cyan-500/10 rounded-lg">
+<span class="material-symbols-outlined text-cyan-400">ads_click</span>
+</div>
+<span class="text-[10px] font-mono text-accent-success">+8.2% vs LY</span>
+</div>
+<p id="profile-ads-trackers-blocked" class="text-2xl font-black text-white">0</p>
+<p class="text-xs text-slate-500 font-semibold">Ads &amp; Trackers Blocked</p>
+</div>
+</div>
+<div>
+<p class="text-[10px] font-mono text-slate-500 uppercase mb-4 tracking-widest">Mini Timeline</p>
+<div class="space-y-4">
+<div class="flex items-center gap-4 text-xs">
+<span class="text-slate-600 font-mono w-20">2m ago</span>
+<span class="w-2 h-2 rounded-full bg-cyan-500"></span>
+<span class="text-slate-300">System firewall blocked suspicious packet from 192.168.1.1</span>
+</div>
+<div class="flex items-center gap-4 text-xs">
+<span class="text-slate-600 font-mono w-20">1h ago</span>
+<span class="w-2 h-2 rounded-full bg-slate-700"></span>
+<span class="text-slate-300">Cloud database synchronization complete</span>
+</div>
+<div class="flex items-center gap-4 text-xs">
+<span class="text-slate-600 font-mono w-20">4h ago</span>
+<span class="w-2 h-2 rounded-full bg-red-500"></span>
+<span class="text-slate-300 font-bold">Alert: Blocked brute-force attempt on SSH port</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Account Details -->
+<div class="md:col-span-6 glass-card rounded-2xl p-6 border-cyan-500/10">
+<h3 class="text-slate-300 font-bold mb-6 uppercase tracking-widest text-xs">Account Details</h3>
+<div class="space-y-6">
+<div>
+<label class="text-[10px] font-mono text-slate-500 uppercase tracking-widest block mb-1">Username</label>
+<p id="account-username" class="text-white font-semibold">vinay_sentinel_01</p>
+</div>
+<div>
+<label class="text-[10px] font-mono text-slate-500 uppercase tracking-widest block mb-1">Email</label>
+<p id="account-email" class="text-white font-semibold">vinay.p@sentinel-ai.sys</p>
+</div>
+<div>
+<label class="text-[10px] font-mono text-slate-500 uppercase tracking-widest block mb-1">Password</label>
+<div class="flex items-center justify-between">
+<p class="text-white font-mono tracking-widest">â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢</p>
+<button id="password-change-btn" class="text-cyan-400 text-xs font-bold hover:underline">Change</button>
+</div>
+</div>
+<div>
+<label class="text-[10px] font-mono text-slate-500 uppercase tracking-widest block mb-1">Last Login</label>
+<p id="last-login" class="text-slate-300">Today at 08:42 AM (NYC, USA)</p>
+</div>
+<div class="pt-4 border-t border-white/5">
+<button class="w-full flex items-center justify-center gap-2 py-3 bg-white/5 hover:bg-white/10 rounded-xl transition-all border border-white/10 text-sm font-bold text-slate-300">
+<span class="material-symbols-outlined text-sm">key</span>
+                            Two-Factor Authentication: Enabled
+                        </button>
+</div>
+</div>
+</div>
+<!-- Subscription -->
+<div class="md:col-span-6 glass-card rounded-2xl p-6 border-cyan-500/10 bg-gradient-to-br from-slate-900/80 to-cyan-950/20">
+<div class="flex justify-between items-start mb-6">
+<div>
+<h3 class="text-slate-300 font-bold uppercase tracking-widest text-xs mb-1">Current Plan</h3>
+<p id="profile-plan" class="text-3xl font-black text-white">Free</p>
+</div>
+<div class="px-3 py-1 bg-cyan-500/20 text-cyan-400 text-[10px] font-black rounded-full border border-cyan-500/30">ANNUAL</div>
+</div>
+<div class="space-y-3 mb-8">
+<div class="flex items-center gap-3 text-sm text-slate-300">
+<span class="material-symbols-outlined text-cyan-400 text-lg">check_circle</span>
+                        Unlimited Encrypted Vaults
+                    </div>
+<div class="flex items-center gap-3 text-sm text-slate-300">
+<span class="material-symbols-outlined text-cyan-400 text-lg">check_circle</span>
+                        Advanced Neural Threat Detection
+                    </div>
+<div class="flex items-center gap-3 text-sm text-slate-300">
+<span class="material-symbols-outlined text-cyan-400 text-lg">check_circle</span>
+                        Multi-Device Real-time Sync
+                    </div>
+<div class="flex items-center gap-3 text-sm text-slate-300">
+<span class="material-symbols-outlined text-cyan-400 text-lg">check_circle</span>
+                        24/7 Priority Concierge Support
+                    </div>
+</div>
+<button class="w-full py-4 bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-black rounded-2xl transition-all shadow-[0_0_20px_rgba(34,211,238,0.4)] active:scale-95">
+                    UPGRADE TO ENTERPRISE
+                </button>
+</div>
+<!-- Privacy & Devices -->
+<div class="md:col-span-12 glass-card rounded-2xl p-6 border-cyan-500/10">
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+<!-- Privacy Controls -->
+<div>
+<h3 class="text-slate-300 font-bold mb-6 uppercase tracking-widest text-xs">Privacy Controls</h3>
+<div class="space-y-6">
+<div class="flex items-center justify-between">
+<div>
+<p class="text-white font-bold">Anonymous Data Sharing</p>
+<p class="text-xs text-slate-500">Share encrypted telemetry to improve AI detection.</p>
+</div>
+<label class="relative inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only peer" type="checkbox"/>
+<div class="w-11 h-6 bg-slate-800 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-cyan-500"></div>
+</label>
+</div>
+<div class="flex items-center justify-between">
+<div>
+<p class="text-white font-bold">Tracking Protection</p>
+<p class="text-xs text-slate-500">Block all third-party cookies and script trackers.</p>
+</div>
+<label class="relative inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only peer" type="checkbox"/>
+<div class="w-11 h-6 bg-slate-800 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-cyan-500"></div>
+</label>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Bottom Navigation for Mobile -->
+<nav class="md:hidden fixed bottom-0 w-full bg-slate-950/80 backdrop-blur-xl border-t border-white/10 flex justify-around items-center h-16 z-50">
+<button class="flex flex-col items-center gap-1 text-slate-500">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="text-[10px] font-mono">DASH</span>
+</button>
+<button class="flex flex-col items-center gap-1 text-slate-500">
+<span class="material-symbols-outlined">hub</span>
+<span class="text-[10px] font-mono">NET</span>
+</button>
+<button class="flex flex-col items-center gap-1 text-cyan-400">
+<span class="material-symbols-outlined">person</span>
+<span class="text-[10px] font-mono">PRO</span>
+</button>
+<button class="flex flex-col items-center gap-1 text-slate-500">
+<span class="material-symbols-outlined">lock</span>
+<span class="text-[10px] font-mono">VAULT</span>
+</button>
+</nav>
+
+  <script src="api.js"></script>
+  <script src="ui-common.js"></script>
+  <script src="user_profile.js"></script>
+</body>
+</html>
+
+
+
+
+

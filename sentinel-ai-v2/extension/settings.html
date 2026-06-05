@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html class="dark" lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+  <title>Sentinel AI - Settings</title>
+  <style>
+    .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+    .glow-primary { filter: drop-shadow(0 0 8px rgba(0,210,255,0.4)); }
+    .glass-card, .glass-panel { background: rgba(49,53,63,0.6); backdrop-filter: blur(12px); }
+    .surface-container { background: rgba(28,31,41,0.8); }
+    .custom-scrollbar::-webkit-scrollbar { width: 4px; }
+    .custom-scrollbar::-webkit-scrollbar-track { background: transparent; }
+    .custom-scrollbar::-webkit-scrollbar-thumb { background: rgba(165,231,255,0.2); border-radius: 2px; }
+    body { background: #0f131c; color: #dfe2ef; }
+    nav::-webkit-scrollbar { width: 3px; }
+    nav::-webkit-scrollbar-thumb { background: rgba(165,231,255,0.1); border-radius: 2px; }
+    .switch {
+      position: relative;
+      display: inline-flex;
+      width: 46px;
+      height: 26px;
+      border-radius: 999px;
+      background: #2b3240;
+      border: 1px solid rgba(255,255,255,0.12);
+      transition: all .2s ease;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .switch input {
+      position: absolute;
+      opacity: 0;
+      width: 0;
+      height: 0;
+      pointer-events: none;
+    }
+    .switch span {
+      position: absolute;
+      top: 2px;
+      left: 2px;
+      width: 20px;
+      height: 20px;
+      border-radius: 999px;
+      background: #f3f7ff;
+      transition: transform .2s ease;
+    }
+    .switch input:checked + span {
+      transform: translateX(20px);
+      background: #ffffff;
+    }
+    .switch:has(input:checked) {
+      background: linear-gradient(90deg, #00cfff, #00e5ff);
+      box-shadow: 0 0 12px rgba(0,210,255,0.45);
+    }
+  </style>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="tailwind.css" />
+</head>
+<body class="bg-[#0f131c] text-[#dfe2ef] font-['Inter'] overflow-x-hidden">
+
+  <aside class="h-screen w-64 fixed left-0 top-0 bg-[#181b25] flex flex-col py-6 shadow-[32px_0px_64px_rgba(0,0,0,0.4)] z-50">
+    <div class="px-6 mb-6">
+      <div class="flex items-center gap-3">
+        <div class="w-9 h-9 rounded-lg bg-gradient-to-br from-[#00d2ff] to-[#a5e7ff] flex items-center justify-center">
+          <img src="icons/icon48.png" alt="Sentinel AI Logo" class="w-5 h-5 object-contain"/>
+        </div>
+        <div class="flex flex-col">
+          <span class="text-xl font-bold tracking-tighter text-[#a5e7ff]">Sentinel AI</span>
+          <span class="text-[9px] font-medium tracking-tight text-[#dfe2ef] opacity-50 uppercase">AI Powered Malware Detection</span>
+        </div>
+      </div>
+    </div>
+
+    <nav class="flex-1 px-4 space-y-0.5 overflow-y-auto">
+      <a class="flex items-center gap-3 px-4 py-3 text-[#dfe2ef] opacity-70 hover:bg-[#31353f] hover:text-[#00d2ff] transition-all duration-300 text-sm font-medium tracking-tight" href="dashboard.html"><span class="material-symbols-outlined">dashboard</span>Dashboard</a>
+      <a class="flex items-center gap-3 px-4 py-3 text-[#dfe2ef] opacity-70 hover:bg-[#31353f] hover:text-[#00d2ff] transition-all duration-300 text-sm font-medium tracking-tight" href="scan.html"><span class="material-symbols-outlined">biotech</span>Scan</a>
+      <a class="flex items-center gap-3 px-4 py-3 text-[#dfe2ef] opacity-70 hover:bg-[#31353f] hover:text-[#00d2ff] transition-all duration-300 text-sm font-medium tracking-tight" href="reports.html"><span class="material-symbols-outlined">analytics</span>Reports</a>
+      <a class="flex items-center gap-3 px-4 py-3 text-[#dfe2ef] opacity-70 hover:bg-[#31353f] hover:text-[#00d2ff] transition-all duration-300 text-sm font-medium tracking-tight" href="ads_tracker.html"><span class="material-symbols-outlined">target</span>Ads & Trackers</a>
+      <a class="flex items-center gap-3 px-4 py-3 text-[#dfe2ef] opacity-70 hover:bg-[#31353f] hover:text-[#00d2ff] transition-all duration-300 text-sm font-medium tracking-tight" href="download_protection.html"><span class="material-symbols-outlined">download</span>Downloads</a>
+      <a class="flex items-center gap-3 px-4 py-3 text-[#a5e7ff] border-l-2 border-[#a5e7ff] bg-gradient-to-r from-[#a5e7ff1a] to-transparent text-sm font-medium tracking-tight transition-all duration-300" href="settings.html"><span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">settings</span>Settings</a>
+    </nav>
+
+    <div class="px-4 mt-4 space-y-2">
+      <a href="scan.html" class="block w-full py-2.5 text-center bg-[#00d2ff] text-[#003543] font-bold text-xs uppercase tracking-widest rounded-lg hover:brightness-110 transition-all glow-primary">Quick Scan</a>
+</div>
+  </aside>
+
+  <header class="fixed top-0 right-0 left-64 h-16 bg-[#0f131c]/70 backdrop-blur-xl flex items-center justify-between px-8 z-40 border-b border-white/5">
+    <div class="flex items-center gap-5">
+      <div class="flex items-center gap-2">
+        <div class="relative flex items-center justify-center">
+          <div class="absolute w-4 h-4 bg-[#2ae500]/20 rounded-full animate-ping"></div>
+          <div id="backend-indicator" class="w-2 h-2 bg-[#2ae500] rounded-full"></div>
+        </div>
+        <span id="backend-label" class="text-xs font-semibold uppercase tracking-widest text-[#39ff14]">System Protected</span>
+      </div>
+    </div>
+    <div class="flex items-center gap-4">
+      <a href="user_profile.html" class="flex items-center gap-3 hover:opacity-80 transition-opacity">
+        <div class="text-right">
+          <p class="text-[10px] font-bold text-[#dfe2ef] uppercase tracking-tight">User Name</p>
+</div>
+        <img alt="Admin" class="w-8 h-8 rounded-full border border-[#a5e7ff]/20" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBEISmN5VzpVsk0H2PZn3uT0LQS469wQho7fb569QMsQyoipUxOsQ5NEF3RpclG1dBoSu24j95O8zRFyMLhtQk-pkYxmwXzv_kBjcRLp2YaFMGl5YctEpHEOIM8kMVpionidxIJiYaAsHerAsPJllTXcQ9aBr07WSkbdJkOK8GaEO3MT7fgXGOA1uNE3BF6a9ooLpdm5W1bu0tMR7I7EUpnsNmu-GAmQKbwPPDtYa9RJ_xRkQVXGyNfoeYdEGR8t8WdmgjPvDlwsXQ"/>
+      </a>
+    </div>
+  </header>
+
+  <main class="pl-64 pt-16 min-h-screen">
+    <div class="p-8 max-w-7xl mx-auto">
+      <h1 class="text-4xl font-bold tracking-tight mt-2">System Configuration</h1>
+      <p class="text-sm text-[#98a7b3] mt-3 max-w-3xl">Manage your neural defense parameters, notification protocols, and global settings for the Sentinel AI core.</p>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 mt-8">
+        <section class="lg:col-span-7 space-y-8">
+          <div class="surface-container rounded-xl p-6 border border-white/5">
+            <h2 class="text-lg font-semibold flex items-center gap-2 mb-5"><span class="material-symbols-outlined text-[#00d2ff]">security</span>Protection Engine</h2>
+
+            <div class="space-y-5">
+              <div class="flex items-center justify-between gap-4">
+                <div><p class="text-base font-semibold">Enable AI Detection</p><p class="text-xs text-[#98a7b3]">Real-time neural network threat analysis</p></div>
+                <label class="switch"><input id="set-protection-enabled" type="checkbox" checked><span></span></label>
+              </div>
+              <div class="flex items-center justify-between gap-4">
+                <div><p class="text-base font-semibold">Auto-Scan Downloads</p><p class="text-xs text-[#98a7b3]">Verify integrity of all incoming data packets</p></div>
+                <label class="switch"><input id="set-download-suite" type="checkbox" checked><span></span></label>
+              </div>
+              <div class="flex items-center justify-between gap-4">
+                <div><p class="text-base font-semibold">Weekly Reports</p><p class="text-xs text-[#98a7b3]">Summary of security activities and engine performance</p></div>
+                <label class="switch"><input id="set-weekly-reports" type="checkbox" checked><span></span></label>
+              </div>
+              <div class="flex items-center justify-between gap-4">
+                <div><p class="text-base font-semibold">System Status</p><p class="text-xs text-[#98a7b3]">Real-time health monitoring of AI core components</p></div>
+                <label class="switch"><input id="set-system-status" type="checkbox" checked><span></span></label>
+              </div>
+              <div class="flex items-center justify-between gap-4">
+                <div><p class="text-base font-semibold">Live URL Scan</p><p class="text-xs text-[#98a7b3]">Scan each page as you browse</p></div>
+                <label class="switch"><input id="set-real-time-scan" type="checkbox" checked><span></span></label>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
+                <label class="flex items-center justify-between p-3 rounded-lg bg-[#151922] border border-white/10 text-sm">
+                  <span>Download Protection</span>
+                  <span class="switch"><input id="set-ad-suite" type="checkbox" checked><span></span></span>
+                </label>
+                <label class="flex items-center justify-between p-3 rounded-lg bg-[#151922] border border-white/10 text-sm">
+                  <span>Download Protection</span>
+                  <span class="switch"><input id="set-download-suite-mirror" type="checkbox" checked><span></span></span>
+                </label>
+              </div>
+              <p id="settings-sync-status" class="text-[11px] text-[#98a7b3]">Settings ready.</p>
+            </div>
+          </div>
+
+          <div class="surface-container rounded-xl p-6 border border-white/5">
+            <h2 class="text-lg font-semibold flex items-center gap-2 mb-5"><span class="material-symbols-outlined text-[#00d2ff]">notifications_active</span>Notifications</h2>
+            <div class="space-y-5">
+              <div class="flex items-center justify-between gap-4">
+                <div><p class="text-base font-semibold">Enable All Notifications</p><p class="text-xs text-[#98a7b3]">Master control for Sentinel security alerts</p></div>
+                <label class="switch"><input id="set-threat-alerts" type="checkbox" checked><span></span></label>
+              </div>
+              <div class="flex items-center justify-between gap-4">
+                <div><p class="text-base font-semibold">Phishing Alert</p><p class="text-xs text-[#98a7b3]">Warn users when a phishing page is detected</p></div>
+                <label class="switch"><input id="set-notif-phishing-alert" type="checkbox" checked><span></span></label>
+              </div>
+              <div class="flex items-center justify-between gap-4">
+                <div><p class="text-base font-semibold">Malicious Blocked</p><p class="text-xs text-[#98a7b3]">Notify when malicious file or URL is blocked</p></div>
+                <label class="switch"><input id="set-notif-malicious-blocked" type="checkbox" checked><span></span></label>
+              </div>
+              <div class="flex items-center justify-between gap-4">
+                <div><p class="text-base font-semibold">Scan Complete</p><p class="text-xs text-[#98a7b3]">Show when a download or weekly scan finishes</p></div>
+                <label class="switch"><input id="set-notif-scan-complete" type="checkbox" checked><span></span></label>
+              </div>
+              <div class="flex items-center justify-between gap-4">
+                <div><p class="text-base font-semibold">Download Scanning</p><p class="text-xs text-[#98a7b3]">Show when a download scan starts</p></div>
+                <label class="switch"><input id="set-notif-download-scanning" type="checkbox" checked><span></span></label>
+              </div>
+              <div class="flex items-center justify-between gap-4">
+                <div><p class="text-base font-semibold">Safe Download</p><p class="text-xs text-[#98a7b3]">Show safe file confirmation after scan</p></div>
+                <label class="switch"><input id="set-notif-safe-download" type="checkbox" checked><span></span></label>
+              </div>
+              <div class="flex items-center justify-between gap-4">
+                <div><p class="text-base font-semibold">Threat Detected</p><p class="text-xs text-[#98a7b3]">Urgent alert for suspicious behavior and script attacks</p></div>
+                <label class="switch"><input id="set-notif-threat-detected" type="checkbox" checked><span></span></label>
+              </div>
+              <div class="flex items-center justify-between gap-4">
+                <div><p class="text-base font-semibold">Weekly Scan Reminder</p><p class="text-xs text-[#98a7b3]">Reminder and updates for weekly security scan</p></div>
+                <label class="switch"><input id="set-notif-weekly-scan" type="checkbox" checked><span></span></label>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="lg:col-span-5 space-y-8">
+          <div class="surface-container rounded-xl p-6 border border-white/5">
+            <h2 class="text-lg font-semibold flex items-center gap-2 mb-4"><span class="material-symbols-outlined text-[#00d2ff]">language</span>Global Domain Policy</h2>
+            <p class="text-xs text-[#98a7b3] mb-3">Enter domains to bypass or restrict from AI scanning (one per line).</p>
+            <textarea id="domain-policy-input" class="w-full h-44 bg-[#0f1624] border border-white/10 rounded-lg p-3 text-xs font-mono text-[#7ce4ff] custom-scrollbar" placeholder="*.internal.corp&#10;trusted-partner.com&#10;malicious-proxy.net [BLOCK]"></textarea>
+          </div>
+        </section>
+      </div>
+
+      <footer class="mt-8 pt-6 pb-4 border-t border-white/10 flex items-center justify-between">
+        <div>
+          <p class="text-xs font-semibold">Engine Version: 2.4.0-Stable</p>
+          <p class="text-[10px] text-[#859399]">Last verified: 14 minutes ago</p>
+        </div>
+        <div class="flex items-center gap-4">
+          <button class="text-xs font-bold text-[#859399] hover:text-[#dfe2ef]">Discard Changes</button>
+          <button class="px-8 py-2.5 bg-[#00d2ff] text-[#003543] rounded-lg text-xs font-extrabold uppercase tracking-widest glow-primary">Update Engine</button>
+        </div>
+      </footer>
+    </div>
+  </main>
+
+  <script src="ui-common.js"></script>
+  <script src="settings.js"></script>
+</body>
+</html>
+

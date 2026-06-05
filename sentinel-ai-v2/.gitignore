@@ -1,0 +1,33 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.Python
+.venv/
+venv/
+
+# Logs
+*.log
+
+# OS / editor
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+
+# Local runtime data
+backend/data/logs/
+backend/data/quarantine/
+backend/data/*.db-shm
+backend/data/*.db-wal
+backend/data/.jwt_secret
+backend/data/google_oauth_client_id.txt
+
+# Extension local artifacts
+extension/_metadata/
+
+# Temp / reports
+*.tmp
+*.bak

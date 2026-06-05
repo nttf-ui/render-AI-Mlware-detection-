@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html class="dark" lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Sentinel AI — Reports</title>
+<style>
+        body { font-family: 'Inter', sans-serif; }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glow-primary {
+            box-shadow: 0 0 20px -5px rgba(0, 210, 255, 0.3);
+        }
+        .glass-panel {
+            background: rgba(49, 53, 63, 0.6);
+            backdrop-filter: blur(12px);
+        }
+        .pulse-secondary {
+            position: relative;
+        }
+        .pulse-secondary::before {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            background: #39ff14;
+            opacity: 0.15;
+            animation: pulse 2s infinite;
+        }
+        @keyframes pulse {
+            0% { transform: scale(1); opacity: 0.2; }
+            100% { transform: scale(2.5); opacity: 0; }
+        }
+    </style>
+
+<style>
+  .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+  .glow-primary { filter: drop-shadow(0 0 8px rgba(0,210,255,0.4)); }
+  .glow-secondary { filter: drop-shadow(0 0 12px rgba(57,255,20,0.5)); }
+  .glass-card, .glass-panel { background: rgba(49,53,63,0.6); backdrop-filter: blur(12px); }
+  .pulse-secondary { animation: pulse-green 2s ease-in-out infinite; }
+  .neon-glow-primary { box-shadow: 0 0 15px rgba(0,210,255,0.3); }
+  .surface-container { background: rgba(28,31,41,0.8); }
+  .no-scrollbar::-webkit-scrollbar { display: none; }
+  .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  .custom-scrollbar::-webkit-scrollbar { width: 4px; }
+  .custom-scrollbar::-webkit-scrollbar-track { background: transparent; }
+  .custom-scrollbar::-webkit-scrollbar-thumb { background: rgba(165,231,255,0.2); border-radius: 2px; }
+  @keyframes pulse-green { 0%,100%{opacity:1;} 50%{opacity:0.4;} }
+  body { background: #0f131c; color: #dfe2ef; }
+  nav::-webkit-scrollbar { width: 3px; }
+  nav::-webkit-scrollbar-thumb { background: rgba(165,231,255,0.1); border-radius: 2px; }
+
+  /* Download Dropdown */
+  .download-dropdown { position: relative; display: inline-block; }
+  .download-dropdown-menu {
+    display: none; position: absolute; right: 0; top: calc(100% + 6px); z-index: 60;
+    background: #1c1f29; border: 1px solid rgba(165,231,255,0.15); border-radius: 10px;
+    box-shadow: 0 16px 48px rgba(0,0,0,0.5); min-width: 200px; overflow: hidden;
+  }
+  .download-dropdown.open .download-dropdown-menu { display: block; }
+  .download-dropdown-menu button {
+    display: flex; align-items: center; gap: 10px; width: 100%; padding: 12px 18px;
+    font-size: 12px; font-weight: 600; color: #dfe2ef; background: transparent; border: none;
+    cursor: pointer; transition: all 0.2s; text-align: left;
+  }
+  .download-dropdown-menu button:hover { background: rgba(0,210,255,0.1); color: #a5e7ff; }
+  .download-dropdown-menu button .material-symbols-outlined { font-size: 18px; }
+</style>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="tailwind.css"/>
+</head>
+<body class="bg-[#0f131c] text-[#dfe2ef] font-['Inter'] overflow-x-hidden">
+
+<aside class="h-screen w-64 fixed left-0 top-0 bg-[#181b25] flex flex-col py-6 shadow-[32px_0px_64px_rgba(0,0,0,0.4)] z-50">
+  <div class="px-6 mb-6">
+    <div class="flex items-center gap-3">
+      <div class="w-9 h-9 rounded-lg bg-gradient-to-br from-[#00d2ff] to-[#a5e7ff] flex items-center justify-center">
+        <img src="icons/icon48.png" alt="Sentinel AI Logo" class="w-5 h-5 object-contain"/>
+      </div>
+      <div class="flex flex-col">
+        <span class="text-xl font-bold tracking-tighter text-[#a5e7ff]">Sentinel AI</span>
+        <span class="text-[9px] font-medium tracking-tight text-[#dfe2ef] opacity-50 uppercase">AI Powered Malware Detection</span>
+      </div>
+    </div>
+  </div>
+  <nav class="flex-1 px-4 space-y-0.5 overflow-y-auto">
+    <a class="flex items-center gap-3 px-4 py-3 text-[#dfe2ef] opacity-70 hover:bg-[#31353f] hover:text-[#00d2ff] transition-all duration-300 font-['Inter'] text-sm font-medium tracking-tight" href="dashboard.html"><span class="material-symbols-outlined" >dashboard</span>Dashboard</a>
+<a class="flex items-center gap-3 px-4 py-3 text-[#dfe2ef] opacity-70 hover:bg-[#31353f] hover:text-[#00d2ff] transition-all duration-300 font-['Inter'] text-sm font-medium tracking-tight" href="scan.html"><span class="material-symbols-outlined" >biotech</span>Scan</a>
+<a class="flex items-center gap-3 px-4 py-3 text-[#a5e7ff] border-l-2 border-[#a5e7ff] bg-gradient-to-r from-[#a5e7ff1a] to-transparent font-['Inter'] text-sm font-medium tracking-tight transition-all duration-300" href="reports.html"><span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">analytics</span>Reports</a>
+<a class="flex items-center gap-3 px-4 py-3 text-[#dfe2ef] opacity-70 hover:bg-[#31353f] hover:text-[#00d2ff] transition-all duration-300 font-['Inter'] text-sm font-medium tracking-tight" href="ads_tracker.html"><span class="material-symbols-outlined" >target</span>Ads & Trackers</a>
+<a class="flex items-center gap-3 px-4 py-3 text-[#dfe2ef] opacity-70 hover:bg-[#31353f] hover:text-[#00d2ff] transition-all duration-300 font-['Inter'] text-sm font-medium tracking-tight" href="download_protection.html"><span class="material-symbols-outlined" >download</span>Downloads</a>
+<a class="flex items-center gap-3 px-4 py-3 text-[#dfe2ef] opacity-70 hover:bg-[#31353f] hover:text-[#00d2ff] transition-all duration-300 font-['Inter'] text-sm font-medium tracking-tight" href="settings.html"><span class="material-symbols-outlined" >settings</span>Settings</a>
+  </nav>
+  <div class="px-4 mt-4 space-y-2">
+    <a href="scan.html" class="block w-full py-2.5 text-center bg-[#00d2ff] text-[#003543] font-bold text-xs uppercase tracking-widest rounded-lg hover:brightness-110 transition-all" style="filter: drop-shadow(0 0 8px rgba(0,210,255,0.4))">
+      Quick Scan
+    </a>
+</div>
+</aside>
+
+
+<header class="fixed top-0 right-0 left-64 h-16 bg-[#0f131c]/70 backdrop-blur-xl flex items-center justify-between px-8 z-40 border-b border-white/5">
+  <div class="flex items-center gap-5">
+    <div class="flex items-center gap-2">
+      <div class="relative flex items-center justify-center">
+        <div class="absolute w-4 h-4 bg-[#2ae500]/20 rounded-full animate-ping"></div>
+        <div class="w-2 h-2 bg-[#2ae500] rounded-full"></div>
+      </div>
+      <span class="font-['Inter'] text-xs font-semibold uppercase tracking-widest text-[#39ff14]" style="filter: drop-shadow(0 0 8px rgba(57,255,20,0.4))">System Protected</span>
+    </div>
+  </div>
+  <div class="flex items-center gap-4">
+    <a href="user_profile.html" class="flex items-center gap-3 hover:opacity-80 transition-opacity">
+      <div class="text-right">
+        <p class="text-[10px] font-bold text-[#dfe2ef] uppercase tracking-tight">User Name</p>
+</div>
+      <img alt="Admin" class="w-8 h-8 rounded-full border border-[#a5e7ff]/20" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBEISmN5VzpVsk0H2PZn3uT0LQS469wQho7fb569QMsQyoipUxOsQ5NEF3RpclG1dBoSu24j95O8zRFyMLhtQk-pkYxmwXzv_kBjcRLp2YaFMGl5YctEpHEOIM8kMVpionidxIJiYaAsHerAsPJllTXcQ9aBr07WSkbdJkOK8GaEO3MT7fgXGOA1uNE3BF6a9ooLpdm5W1bu0tMR7I7EUpnsNmu-GAmQKbwPPDtYa9RJ_xRkQVXGyNfoeYdEGR8t8WdmgjPvDlwsXQ"/>
+    </a>
+  </div>
+</header>
+
+
+<main class="ml-64 flex-1 flex flex-col min-h-screen">
+
+<section class="mt-16 p-8 space-y-8 max-w-[1600px]">
+<!-- Page Header & Global Filters -->
+<div class="flex items-end justify-between">
+<div>
+<h2 class="text-[headline-md] font-semibold text-primary tracking-tight">Intelligence Reports</h2>
+<p class="text-on-surface-variant text-sm mt-1">Real-time threat landscape and mitigation analysis.</p>
+</div>
+<div class="flex items-center gap-4">
+<div class="flex bg-surface-container-low p-1 rounded-lg">
+<button id="btn-7d" class="px-4 py-1.5 text-xs font-semibold rounded-md bg-surface-variant text-primary shadow-sm transition-all cursor-pointer">Last 7 Days</button>
+<button id="btn-30d" class="px-4 py-1.5 text-xs font-semibold rounded-md text-on-surface-variant hover:text-on-surface transition-all cursor-pointer">Last 30 Days</button>
+</div>
+<!-- Combined Download Button -->
+<div class="download-dropdown" id="download-dropdown">
+<button id="btn-download-toggle" class="flex items-center gap-2 px-6 py-2.5 bg-primary-container text-on-primary-container text-xs font-bold uppercase tracking-widest rounded-lg glow-primary hover:brightness-110 transition-all cursor-pointer">
+<span class="material-symbols-outlined text-base">download</span>
+Download Report
+<span class="material-symbols-outlined text-sm" style="margin-left:2px;">expand_more</span>
+</button>
+<div class="download-dropdown-menu">
+  <button id="btn-download-pdf">
+    <span class="material-symbols-outlined" style="color:#ff6b6b;">picture_as_pdf</span>
+    Download as PDF
+  </button>
+  <button id="btn-download-excel">
+    <span class="material-symbols-outlined" style="color:#39ff14;">table_view</span>
+    Download as Excel (CSV)
+  </button>
+</div>
+</div>
+</div>
+</div>
+
+<!-- Summary Stat Cards Row -->
+<div style="display:grid;grid-template-columns:repeat(6,1fr);gap:16px;">
+  <div class="glass-panel p-4 rounded-xl border border-outline-variant/10 flex flex-col gap-1">
+    <span class="text-[label-sm] uppercase tracking-[0.15em] text-outline font-bold text-[10px]">Total Scans</span>
+    <span class="text-2xl font-bold text-primary" id="rpt-total-scans">0</span>
+    <span class="text-[10px] text-outline" id="rpt-total-scans-sub">—</span>
+  </div>
+  <div class="glass-panel p-4 rounded-xl border border-outline-variant/10 flex flex-col gap-1">
+    <span class="text-[label-sm] uppercase tracking-[0.15em] text-outline font-bold text-[10px]">Safe Detected</span>
+    <span class="text-2xl font-bold" style="color:#39ff14;" id="rpt-safe-count">0</span>
+    <span class="text-[10px] text-outline" id="rpt-safe-sub">Clean traffic</span>
+  </div>
+  <div class="glass-panel p-4 rounded-xl border border-outline-variant/10 flex flex-col gap-1">
+    <span class="text-[label-sm] uppercase tracking-[0.15em] text-outline font-bold text-[10px]">Threats Blocked</span>
+    <span class="text-2xl font-bold text-error" id="rpt-threats-count">0</span>
+    <span class="text-[10px] text-outline" id="rpt-threats-sub">Malware + Phishing</span>
+  </div>
+  <div class="glass-panel p-4 rounded-xl border border-outline-variant/10 flex flex-col gap-1">
+    <span class="text-[label-sm] uppercase tracking-[0.15em] text-outline font-bold text-[10px]">Suspicious</span>
+    <span class="text-2xl font-bold" style="color:#ffa500;" id="rpt-suspicious-count">0</span>
+    <span class="text-[10px] text-outline" id="rpt-suspicious-sub">Flagged</span>
+  </div>
+  <div class="glass-panel p-4 rounded-xl border border-outline-variant/10 flex flex-col gap-1">
+    <span class="text-[label-sm] uppercase tracking-[0.15em] text-outline font-bold text-[10px]">Ads Blocked</span>
+    <span class="text-2xl font-bold text-primary" id="rpt-ads-count">0</span>
+    <span class="text-[10px] text-outline" id="rpt-ads-sub">Ad networks</span>
+  </div>
+  <div class="glass-panel p-4 rounded-xl border border-outline-variant/10 flex flex-col gap-1">
+    <span class="text-[label-sm] uppercase tracking-[0.15em] text-outline font-bold text-[10px]">Trackers Blocked</span>
+    <span class="text-2xl font-bold" style="color:#c084fc;" id="rpt-trackers-count">0</span>
+    <span class="text-[10px] text-outline" id="rpt-trackers-sub">Privacy protected</span>
+  </div>
+</div>
+
+<!-- Bento Grid Section -->
+<div class="grid grid-cols-12 gap-6">
+<!-- Chart 1: Daily Threats Blocked (Bar Chart) -->
+<div class="col-span-8 bg-surface-container-low p-6 rounded-xl border border-outline-variant/5 flex flex-col">
+<div class="flex items-center justify-between mb-8">
+<h4 class="text-sm font-semibold text-on-surface">Daily Threats Blocked</h4>
+<div class="flex items-center gap-3">
+  <button id="btn-chart-back" class="hidden px-3 py-1 text-[10px] font-bold uppercase tracking-widest rounded-md bg-[#31353f] text-[#dfe2ef] hover:bg-[#3f4552] transition-all">Back</button>
+  <span class="text-[label-sm] text-outline uppercase tracking-widest" id="chart-period-label">Week Summary</span>
+</div>
+</div>
+<div class="flex items-end justify-between h-56 gap-4 px-2 pt-2 pb-0 mt-auto border-b border-white/10" id="daily-bar-chart">
+<!-- Bars rendered by JS -->
+</div>
+</div>
+<!-- Chart 2: Threat Type Distribution (Pie/Donut) -->
+<div class="col-span-4 bg-surface-container-low p-6 rounded-xl border border-outline-variant/5">
+<h4 class="text-sm font-semibold text-on-surface mb-8">Threat Type Distribution</h4>
+<div class="flex items-center justify-center h-48">
+<canvas id="donut-canvas" width="160" height="160" style="max-width:160px;"></canvas>
+</div>
+<div class="mt-8 space-y-3" id="donut-legend">
+<!-- Legend rendered by JS -->
+</div>
+</div>
+<!-- Main Table Section -->
+<div class="col-span-12">
+<div class="bg-surface-container-low rounded-xl overflow-hidden border border-outline-variant/5">
+<div class="px-8 py-6 flex items-center justify-between bg-surface-container-high/30">
+<h4 class="text-sm font-semibold">Incident Log — All Detected Assets</h4>
+<div class="flex items-center gap-3">
+<span class="text-[10px] font-bold text-outline uppercase tracking-widest" id="table-count-label">Loading...</span>
+<select id="table-filter-type" class="bg-[#181b25] border border-white/10 rounded-lg px-3 py-1.5 text-[10px] text-[#dfe2ef] focus:outline-none cursor-pointer">
+  <option value="all">All Types</option>
+  <option value="malware">Malware</option>
+  <option value="phishing">Phishing</option>
+  <option value="suspicious">Suspicious</option>
+  <option value="ad">Ads</option>
+  <option value="tracker">Trackers</option>
+  <option value="safe">Safe</option>
+</select>
+</div>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container-low border-b border-outline-variant/10">
+<th class="px-8 py-4 text-[label-sm] font-bold text-outline uppercase tracking-[0.15em]">URL / Destination</th>
+<th class="px-6 py-4 text-[label-sm] font-bold text-outline uppercase tracking-[0.15em]">Threat Type</th>
+<th class="px-6 py-4 text-[label-sm] font-bold text-outline uppercase tracking-[0.15em]">Severity</th>
+<th class="px-6 py-4 text-[label-sm] font-bold text-outline uppercase tracking-[0.15em]">Action Taken</th>
+<th class="px-8 py-4 text-[label-sm] font-bold text-outline uppercase tracking-[0.15em] text-right">Date Detected</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant/5" id="incident-tbody">
+<tr><td colspan="5" class="px-8 py-12 text-center text-outline text-sm">Loading report data...</td></tr>
+</tbody>
+</table>
+</div>
+<div class="px-8 py-4 flex items-center justify-between bg-surface-container-high/10">
+<button class="text-xs text-outline hover:text-primary transition-colors cursor-pointer" id="btn-load-more" style="display:none;">Load More →</button>
+<span class="text-[10px] text-outline" id="table-footer-info"></span>
+</div>
+</div>
+</div>
+</div>
+</section>
+</main>
+
+  <script src="ui-common.js"></script>
+<script src="reports.js"></script>
+</body>
+</html>
+

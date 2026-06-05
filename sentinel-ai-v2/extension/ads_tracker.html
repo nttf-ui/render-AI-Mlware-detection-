@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html class="dark" lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sentinel AI - Ads & Trackers</title>
+  <style>
+    body { font-family: "Inter", sans-serif; background: #0f131c; color: #dfe2ef; }
+    .material-symbols-outlined {
+      font-variation-settings: "FILL" 0, "wght" 400, "GRAD" 0, "opsz" 24;
+    }
+    .glass-panel {
+      background: rgba(49, 53, 63, 0.6);
+      backdrop-filter: blur(12px);
+    }
+    .glow-primary { filter: drop-shadow(0 0 8px rgba(0,210,255,0.4)); }
+  </style>
+  <link rel="stylesheet" href="tailwind.css" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" />
+</head>
+<body class="bg-[#0f131c] text-[#dfe2ef] font-['Inter'] overflow-x-hidden">
+  <aside class="h-screen w-64 fixed left-0 top-0 bg-[#181b25] flex flex-col py-6 shadow-[32px_0px_64px_rgba(0,0,0,0.4)] z-50">
+    <div class="px-6 mb-6">
+      <div class="flex items-center gap-3">
+        <div class="w-9 h-9 rounded-lg bg-gradient-to-br from-[#00d2ff] to-[#a5e7ff] flex items-center justify-center">
+          <img src="icons/icon48.png" alt="Sentinel AI Logo" class="w-5 h-5 object-contain"/>
+        </div>
+        <div class="flex flex-col">
+          <span class="text-xl font-bold tracking-tighter text-[#a5e7ff]">Sentinel AI</span>
+          <span class="text-[9px] font-medium tracking-tight text-[#dfe2ef] opacity-50 uppercase">AI Powered Malware Detection</span>
+        </div>
+      </div>
+    </div>
+    <nav class="flex-1 px-4 space-y-0.5 overflow-y-auto">
+      <a class="flex items-center gap-3 px-4 py-3 text-[#dfe2ef] opacity-70 hover:bg-[#31353f] hover:text-[#00d2ff] transition-all duration-300 text-sm font-medium tracking-tight" href="dashboard.html"><span class="material-symbols-outlined">dashboard</span>Dashboard</a>
+      <a class="flex items-center gap-3 px-4 py-3 text-[#dfe2ef] opacity-70 hover:bg-[#31353f] hover:text-[#00d2ff] transition-all duration-300 text-sm font-medium tracking-tight" href="scan.html"><span class="material-symbols-outlined">biotech</span>Scan</a>
+      <a class="flex items-center gap-3 px-4 py-3 text-[#dfe2ef] opacity-70 hover:bg-[#31353f] hover:text-[#00d2ff] transition-all duration-300 text-sm font-medium tracking-tight" href="reports.html"><span class="material-symbols-outlined">analytics</span>Reports</a>
+      <a class="flex items-center gap-3 px-4 py-3 text-[#a5e7ff] border-l-2 border-[#a5e7ff] bg-gradient-to-r from-[#a5e7ff1a] to-transparent text-sm font-medium tracking-tight transition-all duration-300" href="ads_tracker.html"><span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">target</span>Ads & Trackers</a>
+      <a class="flex items-center gap-3 px-4 py-3 text-[#dfe2ef] opacity-70 hover:bg-[#31353f] hover:text-[#00d2ff] transition-all duration-300 text-sm font-medium tracking-tight" href="download_protection.html"><span class="material-symbols-outlined">download</span>Downloads</a>
+<a class="flex items-center gap-3 px-4 py-3 text-[#dfe2ef] opacity-70 hover:bg-[#31353f] hover:text-[#00d2ff] transition-all duration-300 text-sm font-medium tracking-tight" href="settings.html"><span class="material-symbols-outlined">settings</span>Settings</a>
+    </nav>
+    <div class="px-4 mt-4 space-y-2">
+      <a href="scan.html" class="block w-full py-2.5 text-center bg-[#00d2ff] text-[#003543] font-bold text-xs uppercase tracking-widest rounded-lg hover:brightness-110 transition-all glow-primary">Quick Scan</a>
+</div>
+  </aside>
+
+  <header class="fixed top-0 right-0 left-64 h-16 bg-[#0f131c]/70 backdrop-blur-xl flex items-center justify-between px-8 z-40 border-b border-white/5">
+    <div class="flex items-center gap-5">
+      <div class="flex items-center gap-2">
+        <div class="relative flex items-center justify-center">
+          <div class="absolute w-4 h-4 bg-[#2ae500]/20 rounded-full animate-ping"></div>
+          <div id="backend-indicator" class="w-2 h-2 bg-[#2ae500] rounded-full"></div>
+        </div>
+        <span id="backend-label" class="text-xs font-semibold uppercase tracking-widest text-[#39ff14]">Protected</span>
+      </div>
+      <div class="h-4 w-px bg-white/10"></div>
+      <span class="text-xs text-[#859399]">Ads & Tracker Shield</span>
+    </div>
+    <a href="user_profile.html" class="flex items-center gap-3 hover:opacity-80 transition-opacity">
+      <div class="text-right">
+        <p class="text-[10px] font-bold uppercase tracking-tight">User Name</p>
+      </div>
+      <img alt="User Profile" class="w-8 h-8 rounded-full border border-[#a5e7ff]/20" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBEISmN5VzpVsk0H2PZn3uT0LQS469wQho7fb569QMsQyoipUxOsQ5NEF3RpclG1dBoSu24j95O8zRFyMLhtQk-pkYxmwXzv_kBjcRLp2YaFMGl5YctEpHEOIM8kMVpionidxIJiYaAsHerAsPJllTXcQ9aBr07WSkbdJkOK8GaEO3MT7fgXGOA1uNE3BF6a9ooLpdm5W1bu0tMR7I7EUpnsNmu-GAmQKbwPPDtYa9RJ_xRkQVXGyNfoeYdEGR8t8WdmgjPvDlwsXQ" />
+    </a>
+  </header>
+
+  <main class="ml-64 pt-20 min-h-screen p-8 space-y-8">
+    <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+      <div>
+        <h2 class="text-3xl font-bold tracking-tight">Ads & Tracker Protection</h2>
+        <p class="text-[#98a7b3] text-sm mt-1">Real blocking + telemetry across YouTube and other websites.</p>
+      </div>
+      <p id="ad-scan-status" class="text-xs text-[#859399]">Telemetry sync ready.</p>
+    </div>
+
+    <section id="ads-runtime-status" class="glass-panel rounded-xl border border-white/5 p-4 flex items-center justify-between gap-4">
+      <div class="flex items-center gap-3">
+        <span id="ads-runtime-icon" class="material-symbols-outlined text-[#859399]">sync</span>
+        <div>
+          <p id="ads-runtime-title" class="text-sm font-bold">Checking protection runtime...</p>
+          <p id="ads-runtime-copy" class="text-xs text-[#859399] mt-0.5">Validating extension runtime and backend health.</p>
+        </div>
+      </div>
+      <span id="ads-runtime-pill" class="text-[10px] font-bold uppercase tracking-widest text-[#859399]">Checking</span>
+    </section>
+
+    <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+      <div class="glass-panel p-6 rounded-xl border border-white/5">
+        <div class="flex justify-between items-start mb-4">
+          <div class="p-2 bg-[#00d2ff]/10 rounded-lg text-[#00d2ff]"><span class="material-symbols-outlined">block</span></div>
+        </div>
+        <p class="text-[#859399] text-xs font-medium uppercase tracking-widest mb-1">Total Ads Blocked</p>
+        <p id="metric-ads-blocked" class="text-4xl font-bold tracking-tighter">0</p>
+      </div>
+
+      <div class="glass-panel p-6 rounded-xl border border-white/5">
+        <div class="flex justify-between items-start mb-4">
+          <div class="p-2 bg-[#a5e7ff]/10 rounded-lg text-[#a5e7ff]"><span class="material-symbols-outlined">visibility_off</span></div>
+        </div>
+        <p class="text-[#859399] text-xs font-medium uppercase tracking-widest mb-1">Trackers Blocked</p>
+        <p id="metric-trackers-blocked" class="text-4xl font-bold tracking-tighter">0</p>
+      </div>
+
+      <div class="glass-panel p-6 rounded-xl border border-white/5">
+        <div class="flex justify-between items-start mb-4">
+          <div class="p-2 bg-[#39ff14]/10 rounded-lg text-[#39ff14]"><span class="material-symbols-outlined">database</span></div>
+        </div>
+        <p class="text-[#859399] text-xs font-medium uppercase tracking-widest mb-1">Data Saved</p>
+        <p id="metric-data-saved" class="text-4xl font-bold tracking-tighter">0 MB</p>
+      </div>
+
+      <div class="glass-panel p-6 rounded-xl border border-white/5">
+        <div class="flex justify-between items-start mb-4">
+          <div class="p-2 bg-[#39ff14]/10 rounded-lg text-[#39ff14]"><span class="material-symbols-outlined">verified_user</span></div>
+        </div>
+        <p class="text-[#859399] text-xs font-medium uppercase tracking-widest mb-1">Privacy Score</p>
+        <p id="metric-privacy-score" class="text-4xl font-bold tracking-tighter">100%</p>
+        <div class="h-2 bg-[#2a2f3a] rounded-full mt-3 overflow-hidden">
+          <div id="metric-privacy-bar" class="h-full bg-[#39ff14]" style="width:100%"></div>
+        </div>
+        <p id="metric-privacy-label" class="text-[10px] text-[#859399] mt-2">Optimal</p>
+      </div>
+    </section>
+
+    <section class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+      <div class="lg:col-span-8 space-y-6">
+        <div class="glass-panel rounded-xl border border-white/5 overflow-hidden">
+          <div class="p-6 border-b border-white/10 flex justify-between items-center">
+            <h3 class="text-sm font-bold uppercase tracking-widest text-[#dfe2ef] flex items-center gap-2">
+              <span class="material-symbols-outlined text-[#00d2ff] text-base">monitoring</span>
+              Activity Over Time
+            </h3>
+            <div class="flex gap-2">
+              <button id="ads-range-7d" class="px-3 py-1 bg-[#31353f] rounded-md text-[10px] font-bold text-[#dfe2ef]">7 Days</button>
+              <button id="ads-range-30d" class="px-3 py-1 hover:bg-[#31353f] rounded-md text-[10px] font-bold text-[#859399] transition-colors">Monthly</button>
+            </div>
+          </div>
+          <div class="p-6">
+            <canvas id="ads-activity-chart" class="w-full h-[260px]"></canvas>
+            <div class="mt-3 flex gap-5 text-[11px] text-[#859399]">
+              <div class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-[#00d2ff]"></span>Ads</div>
+              <div class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-[#ffa500]"></span>Trackers</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="lg:col-span-4 space-y-8">
+        <div class="glass-panel p-6 rounded-xl border border-white/5 space-y-5">
+          <h3 class="text-sm font-bold uppercase tracking-widest text-[#dfe2ef] border-b border-white/10 pb-4">Shield Controls</h3>
+          <label class="flex items-center justify-between">
+            <div>
+              <p class="text-xs font-bold">Enable Ad Blocking</p>
+              <p class="text-[10px] text-[#859399]">Universal ad network blocking</p>
+            </div>
+            <input id="control-ad-block" type="checkbox" class="rounded border-none bg-[#31353f] text-[#00d2ff] focus:ring-[#00d2ff]" />
+          </label>
+          <label class="flex items-center justify-between">
+            <div>
+              <p class="text-xs font-bold">Block Trackers</p>
+              <p class="text-[10px] text-[#859399]">Block analytics and fingerprinting beacons</p>
+            </div>
+            <input id="control-tracker-block" type="checkbox" class="rounded border-none bg-[#31353f] text-[#00d2ff] focus:ring-[#00d2ff]" />
+          </label>
+          <label class="flex items-center justify-between">
+            <div>
+              <p class="text-xs font-bold">Block Popups</p>
+              <p class="text-[10px] text-[#859399]">Prevent forced popup windows</p>
+            </div>
+            <input id="control-popup-block" type="checkbox" class="rounded border-none bg-[#31353f] text-[#00d2ff] focus:ring-[#00d2ff]" />
+          </label>
+          <label class="flex items-center justify-between">
+            <div>
+              <p class="text-xs font-bold">YouTube Strict Mode</p>
+              <p class="text-[10px] text-[#859399]">Extra blocking on in-video ads</p>
+            </div>
+            <input id="control-youtube-strict" type="checkbox" class="rounded border-none bg-[#31353f] text-[#00d2ff] focus:ring-[#00d2ff]" />
+          </label>
+          <p id="controls-status" class="text-[11px] text-[#859399]">Controls synced.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="glass-panel rounded-xl border border-white/5 overflow-hidden">
+      <div class="p-6 border-b border-white/10 flex items-center justify-between gap-4">
+        <h3 class="text-sm font-bold uppercase tracking-widest text-[#dfe2ef] flex items-center gap-2">
+          <span class="material-symbols-outlined text-[#00d2ff] text-base">rule</span>
+          Recently Blocked
+        </h3>
+        <span class="text-[10px] text-[#859399] uppercase tracking-widest">Live extension log</span>
+      </div>
+      <div class="overflow-x-auto">
+        <table class="w-full min-w-[720px]">
+          <thead class="bg-white/[0.03] text-[#859399] text-[10px] uppercase tracking-widest">
+            <tr>
+              <th class="px-4 py-3 text-left">Type</th>
+              <th class="px-4 py-3 text-left">Domain</th>
+              <th class="px-4 py-3 text-left">Resource</th>
+              <th class="px-4 py-3 text-left">Blocked By</th>
+              <th class="px-4 py-3 text-right">Time</th>
+            </tr>
+          </thead>
+          <tbody id="recent-blocks-body"></tbody>
+        </table>
+      </div>
+      <p id="recent-blocks-empty" class="px-6 py-8 text-center text-sm text-[#859399]">No ad or tracker blocks recorded yet.</p>
+    </section>
+  </main>
+
+    <script src="ui-common.js"></script>
+  <script src="ads_tracker.js"></script>
+</body>
+</html>
+
+
+
+
+

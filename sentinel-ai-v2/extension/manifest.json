@@ -1,0 +1,119 @@
+{
+  "manifest_version": 3,
+  "name": "Sentinel AI — AI Powered Malware Detection",
+  "short_name": "Sentinel AI",
+  "description": "Real-time AI-powered malware, phishing & suspicious-behaviour detection. Powered by RandomForest, GradientBoosting & IsolationForest ML models.",
+  "version": "3.0.0",
+  "oauth2": {
+    "client_id": "124810329714-i1t5sdp5rdst81r1bg4avaumcabk6arm.apps.googleusercontent.com",
+    "scopes": [
+      "openid",
+      "email",
+      "profile"
+    ]
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Sentinel AI — Malware Detection",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "permissions": [
+    "tabs",
+    "storage",
+    "identity",
+    "webRequest",
+    "webNavigation",
+    "declarativeNetRequest",
+    "declarativeNetRequestFeedback",
+    "notifications",
+    "alarms",
+    "activeTab",
+    "history",
+    "downloads",
+    "scripting"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "declarative_net_request": {
+    "rule_resources": [
+      {
+        "id": "easylist_easyprivacy_generated",
+        "enabled": true,
+        "path": "rules/easylist_easyprivacy.json"
+      }
+    ]
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "<all_urls>"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "run_at": "document_start",
+      "all_frames": true
+    },
+    {
+      "matches": [
+        "*://*/*"
+      ],
+      "js": [
+        "notifications/notificationBase.js",
+        "notifications/downloadScanning.js",
+        "notifications/phishingAlert.js",
+        "notifications/weeklyScan.js",
+        "notifications/scanComplete.js",
+        "notifications/safeDownload.js",
+        "notifications/maliciousBlocked.js",
+        "notifications/threatDetected.js"
+      ],
+      "run_at": "document_idle",
+      "all_frames": false
+    },
+    {
+      "matches": [
+        "*://youtube.com/*",
+        "*://*.youtube.com/*",
+        "*://youtube-nocookie.com/*",
+        "*://*.youtube-nocookie.com/*"
+      ],
+      "js": [
+        "youtube_mainworld.js"
+      ],
+      "run_at": "document_start",
+      "all_frames": true,
+      "world": "MAIN"
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "*.html",
+        "*.js",
+        "*.css",
+        "icons/*",
+        "notifications/*"
+      ],
+      "matches": [
+        "<all_urls>"
+      ]
+    }
+  ],
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'self';"
+  }
+}

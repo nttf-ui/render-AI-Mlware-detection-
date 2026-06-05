@@ -1,0 +1,605 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sentinel AI — Threat Blocked</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet"/>
+  <style>
+    /* ── Reset & Base ───────────────────────────────────────── */
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #080b12;
+      color: #c8cdd8;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* ── Background grid / scan-lines ──────────────────────── */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background:
+        linear-gradient(0deg, transparent 49.5%, rgba(0, 210, 255, 0.015) 50%, transparent 50.5%),
+        linear-gradient(90deg, transparent 49.5%, rgba(0, 210, 255, 0.015) 50%, transparent 50.5%);
+      background-size: 60px 60px;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* Subtle radial glow */
+    body::after {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background: radial-gradient(ellipse at 50% 15%, rgba(255, 50, 50, 0.06) 0%, transparent 55%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* ── Container ─────────────────────────────────────────── */
+    .page-container {
+      max-width: 680px;
+      width: 100%;
+      padding: 40px 24px 32px;
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    /* ── Top Badge ─────────────────────────────────────────── */
+    .top-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 8px 20px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 4px;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: #8b919e;
+      margin-bottom: 28px;
+      background: rgba(15, 18, 28, 0.6);
+    }
+
+    /* ── Shield Icon (Diamond Shape) ───────────────────────── */
+    .shield-diamond {
+      width: 80px;
+      height: 80px;
+      position: relative;
+      margin-bottom: 28px;
+    }
+
+    .shield-diamond-bg {
+      width: 80px;
+      height: 80px;
+      background: rgba(255, 50, 50, 0.08);
+      border: 1.5px solid rgba(255, 50, 50, 0.25);
+      border-radius: 12px;
+      transform: rotate(45deg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      animation: diamond-pulse 3s ease-in-out infinite;
+    }
+
+    @keyframes diamond-pulse {
+      0%, 100% { box-shadow: 0 0 15px rgba(255, 50, 50, 0.15), 0 0 40px rgba(255, 50, 50, 0.05); }
+      50% { box-shadow: 0 0 25px rgba(255, 50, 50, 0.3), 0 0 60px rgba(255, 50, 50, 0.1); }
+    }
+
+    .shield-icon-inner {
+      transform: rotate(-45deg);
+      font-size: 34px;
+      line-height: 1;
+    }
+
+    /* Shield SVG */
+    .shield-svg {
+      width: 34px;
+      height: 34px;
+    }
+
+    /* ── Status Badge ──────────────────────────────────────── */
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 18px;
+      border: 1px solid rgba(255, 80, 80, 0.25);
+      border-radius: 4px;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: #ff6b6b;
+      margin-bottom: 20px;
+      background: rgba(255, 50, 50, 0.06);
+    }
+
+    .status-badge-icon {
+      font-size: 13px;
+      opacity: 0.9;
+    }
+
+    /* ── Main Title ────────────────────────────────────────── */
+    .main-title {
+      font-size: 32px;
+      font-weight: 800;
+      color: #e8ecf4;
+      text-align: center;
+      margin-bottom: 14px;
+      letter-spacing: -0.5px;
+      line-height: 1.2;
+    }
+
+    /* ── Description ───────────────────────────────────────── */
+    .description {
+      font-size: 14px;
+      color: #7a8290;
+      text-align: center;
+      line-height: 1.7;
+      margin-bottom: 32px;
+      max-width: 540px;
+    }
+
+    .description strong {
+      color: #c8cdd8;
+      font-weight: 700;
+    }
+
+    /* ── Target URL Box ────────────────────────────────────── */
+    .url-section {
+      width: 100%;
+      background: rgba(12, 15, 22, 0.7);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      border-radius: 10px;
+      padding: 16px 20px;
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .url-label {
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      color: #5a6170;
+      white-space: nowrap;
+    }
+
+    .url-text {
+      font-size: 13px;
+      color: #8892a2;
+      font-family: 'Inter', monospace;
+      word-break: break-all;
+      line-height: 1.4;
+    }
+
+    /* ── Risk Analysis Card ────────────────────────────────── */
+    .risk-card {
+      width: 100%;
+      background: rgba(12, 15, 22, 0.7);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      border-radius: 10px;
+      padding: 20px 22px;
+      margin-bottom: 16px;
+    }
+
+    .risk-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 4px;
+    }
+
+    .risk-analysis-label {
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      color: #5a6170;
+    }
+
+    .system-mode-section {
+      text-align: right;
+    }
+
+    .system-mode-label {
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: #5a6170;
+      margin-bottom: 2px;
+    }
+
+    .system-mode-value {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      color: #00d2ff;
+      text-transform: uppercase;
+    }
+
+    .threat-confidence {
+      font-size: 28px;
+      font-weight: 800;
+      color: #00d2ff;
+      margin: 6px 0 16px;
+      letter-spacing: -0.5px;
+    }
+
+    .threat-confidence-label {
+      font-weight: 400;
+      font-size: 28px;
+      color: #c8cdd8;
+    }
+
+    /* Risk gradient bar */
+    .risk-bar-track {
+      width: 100%;
+      height: 5px;
+      background: rgba(255, 255, 255, 0.04);
+      border-radius: 3px;
+      overflow: hidden;
+      margin-bottom: 10px;
+      position: relative;
+    }
+
+    .risk-bar-fill {
+      height: 100%;
+      border-radius: 3px;
+      background: linear-gradient(90deg, #00d2ff 0%, #00d2ff 30%, #ffc107 55%, #ff6b35 75%, #ff4444 100%);
+      transition: width 1.2s cubic-bezier(0.22, 1, 0.36, 1);
+      width: 0%;
+    }
+
+    .risk-bar-labels {
+      display: flex;
+      justify-content: space-between;
+      font-size: 8px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: #4a5060;
+    }
+
+    .risk-bar-labels span:last-child {
+      color: #6a7080;
+    }
+
+    /* ── Info Grid ──────────────────────────────────────────── */
+    .info-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      width: 100%;
+      margin-bottom: 28px;
+    }
+
+    .info-cell {
+      background: rgba(12, 15, 22, 0.7);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      border-radius: 10px;
+      padding: 16px 18px;
+    }
+
+    .info-cell-label {
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      color: #5a6170;
+      margin-bottom: 6px;
+    }
+
+    .info-cell-value {
+      font-size: 14px;
+      font-weight: 600;
+      color: #e0e4ec;
+      line-height: 1.3;
+    }
+
+    .info-cell-value.text-green {
+      color: #39ff14;
+    }
+
+    .info-cell-value.text-cyan {
+      color: #00d2ff;
+    }
+
+    .info-cell-value.text-red {
+      color: #ff6b6b;
+    }
+
+    .info-cell-value.text-orange {
+      color: #ffa500;
+    }
+
+    /* ── Button Group ───────────────────────────────────────── */
+    .btn-group {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      width: 100%;
+      margin-bottom: 8px;
+    }
+
+    /* ── Return Button ─────────────────────────────────────── */
+    .return-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      width: 100%;
+      max-width: 420px;
+      padding: 16px 36px;
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      color: #0a0d14;
+      border: none;
+      cursor: pointer;
+      background: linear-gradient(135deg, #00d2ff, #00e5ff, #40efff);
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 20px rgba(0, 210, 255, 0.25);
+    }
+
+    .return-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 30px rgba(0, 210, 255, 0.35);
+      background: linear-gradient(135deg, #20daff, #40efff, #60f5ff);
+    }
+
+    .return-btn:active { transform: translateY(0); }
+
+    .return-btn-arrow {
+      font-size: 16px;
+      font-weight: 300;
+    }
+
+    /* ── Continue Button ───────────────────────────────────── */
+    .continue-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      width: 100%;
+      max-width: 420px;
+      padding: 14px 36px;
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: #ff6b6b;
+      border: 1px solid rgba(255, 80, 80, 0.3);
+      cursor: pointer;
+      background: rgba(255, 50, 50, 0.07);
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .continue-btn::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(255,80,80,0.0), rgba(255,80,80,0.12));
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+
+    .continue-btn:hover {
+      border-color: rgba(255, 80, 80, 0.55);
+      color: #ff8888;
+      transform: translateY(-1px);
+      box-shadow: 0 4px 18px rgba(255, 60, 60, 0.18);
+    }
+
+    .continue-btn:hover::before { opacity: 1; }
+
+    .continue-btn:active { transform: translateY(0); }
+
+    .continue-btn-icon {
+      font-size: 15px;
+    }
+
+    /* ── Return button subtitle (block notice) ─────────────────── */
+    .return-btn-sub {
+      display: block;
+      font-size: 9px;
+      font-weight: 600;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: rgba(10, 13, 20, 0.65);
+      margin-top: 3px;
+    }
+
+    /* ── Risk Disclaimer ───────────────────────────────────── */
+    .risk-disclaimer {
+      font-size: 10px;
+      color: #5a4040;
+      text-align: center;
+      letter-spacing: 0.5px;
+      line-height: 1.6;
+      margin-top: 2px;
+      max-width: 400px;
+    }
+
+    .risk-disclaimer strong {
+      color: #8a5050;
+    }
+
+    /* ── Footer ────────────────────────────────────────────── */
+    .page-footer {
+      margin-top: 28px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      color: #4a5060;
+    }
+
+    .footer-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #00d2ff;
+      box-shadow: 0 0 8px rgba(0, 210, 255, 0.5);
+    }
+
+    /* ── Responsive ────────────────────────────────────────── */
+    @media (max-width: 500px) {
+      .page-container { padding: 24px 16px 24px; }
+      .main-title { font-size: 24px; }
+      .threat-confidence { font-size: 22px; }
+      .threat-confidence-label { font-size: 22px; }
+      .info-grid { grid-template-columns: 1fr; }
+      .return-btn, .continue-btn { padding: 14px 24px; font-size: 11px; }
+      .url-section { flex-direction: column; align-items: flex-start; gap: 8px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-container">
+
+    <!-- Top Badge -->
+    <div class="top-badge">Sentinel AI Browser Extension</div>
+
+    <!-- Shield Diamond Icon -->
+    <div class="shield-diamond">
+      <div class="shield-diamond-bg">
+        <div class="shield-icon-inner">
+          <svg class="shield-svg" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M12 2L3 7V12C3 17.55 6.84 22.74 12 24C17.16 22.74 21 17.55 21 12V7L12 2Z" fill="rgba(255,60,60,0.15)" stroke="#ff4444" stroke-width="1.2"/>
+            <path d="M10 17L6 13L7.41 11.59L10 14.17L16.59 7.58L18 9L10 17Z" fill="#ff4444" opacity="0.9"/>
+          </svg>
+        </div>
+      </div>
+    </div>
+
+    <!-- Status Badge -->
+    <div id="status-badge" class="status-badge">
+      <span class="status-badge-icon">⊘</span>
+      <span id="status-text">CONNECTION TERMINATED: MALICIOUS SITE DETECTED</span>
+    </div>
+
+    <!-- Main Title -->
+    <h1 class="main-title">Sentinel AI Blocked This Page</h1>
+
+    <!-- Description -->
+    <p id="description" class="description">
+      Our advanced machine learning core has identified patterns consistent with
+      <strong>data exfiltration</strong> and <strong>unauthorized software installation</strong> on this domain.
+    </p>
+
+    <!-- Target URL -->
+    <div class="url-section">
+      <span class="url-label">Target URL:</span>
+      <span id="url-display" class="url-text">—</span>
+    </div>
+
+    <!-- Risk Analysis -->
+    <div class="risk-card">
+      <div class="risk-header">
+        <div>
+          <div class="risk-analysis-label">Risk Analysis</div>
+        </div>
+        <div class="system-mode-section">
+          <div class="system-mode-label">System Mode</div>
+          <div class="system-mode-value">Active Vigilance Active</div>
+        </div>
+      </div>
+      <div class="threat-confidence">
+        <span id="confidence-value">0%</span>
+        <span class="threat-confidence-label">Threat Confidence</span>
+      </div>
+      <div class="risk-bar-track">
+        <div id="risk-bar-fill" class="risk-bar-fill"></div>
+      </div>
+      <div class="risk-bar-labels">
+        <span>Safe Area</span>
+        <span>Suspicious Activity</span>
+        <span>Critical Intersection</span>
+      </div>
+    </div>
+
+    <!-- Info Grid -->
+    <div class="info-grid">
+      <div class="info-cell">
+        <div class="info-cell-label">Threat Category</div>
+        <div id="threat-category" class="info-cell-value">Security Threat (Malware)</div>
+      </div>
+      <div class="info-cell">
+        <div class="info-cell-label">Protection Status</div>
+        <div id="protection-status" class="info-cell-value text-green">Automated Shield Active</div>
+      </div>
+      <div class="info-cell">
+        <div class="info-cell-label">Detection Logic</div>
+        <div id="detection-logic" class="info-cell-value">Sentinel AI ML-X5</div>
+      </div>
+      <div class="info-cell">
+        <div class="info-cell-label">Incident Timestamp</div>
+        <div id="timestamp" class="info-cell-value">—</div>
+      </div>
+    </div>
+
+    <!-- Action Buttons -->
+    <div class="btn-group">
+
+      <!-- Return to Secure Environment: goes back + hard-blocks the domain -->
+      <button class="return-btn" id="go-back">
+        <span class="return-btn-arrow">←</span>
+        <span>
+          Return to Secure Environment
+          <span class="return-btn-sub">&#128274; This site will be blocked</span>
+        </span>
+      </button>
+
+      <!-- Continue with this site: single-use bypass; warning shown every visit -->
+      <button class="continue-btn" id="continue-anyway">
+        <span class="continue-btn-icon">⚠</span>
+        Continue with This Site
+      </button>
+
+      <!-- Disclaimer -->
+      <p class="risk-disclaimer">
+        <strong>Continue</strong> bypasses protection once — you will be warned again on your next visit.<br>
+        <strong>Return</strong> goes back and blocks this site from opening.
+      </p>
+
+    </div>
+
+    <!-- Footer -->
+    <div class="page-footer">
+      <span class="footer-dot"></span>
+      Sentinel AI Advanced Web Security
+    </div>
+
+  </div>
+
+  <script src="blocked.js"></script>
+</body>
+</html>

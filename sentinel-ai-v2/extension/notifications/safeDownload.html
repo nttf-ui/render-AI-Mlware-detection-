@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sentinel AI — Safe Download</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Inter',sans-serif;background:#080b12;min-height:100vh;display:flex;align-items:flex-end;justify-content:flex-end;padding:20px}
+body::before{content:'';position:fixed;inset:0;background:linear-gradient(0deg,transparent 49.5%,rgba(0,210,255,.015) 50%,transparent 50.5%),linear-gradient(90deg,transparent 49.5%,rgba(0,210,255,.015) 50%,transparent 50.5%);background-size:60px 60px;pointer-events:none}
+.card{width:340px;background:rgba(13,17,28,.92);backdrop-filter:blur(24px) saturate(1.4);border:1px solid rgba(78,205,196,.2);border-radius:14px;padding:16px;display:flex;gap:14px;position:relative;overflow:hidden;box-shadow:0 8px 32px rgba(0,0,0,.45)}
+.card:hover{box-shadow:0 8px 32px rgba(0,0,0,.45),0 0 15px rgba(78,205,196,.06)}
+.icon{flex-shrink:0;width:42px;height:42px;border-radius:50%;background:rgba(78,205,196,.12);display:flex;align-items:center;justify-content:center;color:#4ecdc4;margin-top:2px}
+.icon svg{width:20px;height:20px}
+.body{flex:1;min-width:0}
+.header{display:flex;align-items:center;gap:8px;margin-bottom:6px}
+.title{font-size:14px;font-weight:700;color:#e8ecf4;flex:1;letter-spacing:-.2px}
+.badge{font-size:8.5px;font-weight:800;letter-spacing:1.8px;text-transform:uppercase;padding:3px 8px;border-radius:3px;color:#4ecdc4;background:rgba(78,205,196,.1);flex-shrink:0}
+.close{flex-shrink:0;width:22px;height:22px;border:none;background:0 0;color:#5a6170;font-size:16px;cursor:pointer;display:flex;align-items:center;justify-content:center;border-radius:4px;transition:color .2s,background .2s}
+.close:hover{color:#c8cdd8;background:rgba(255,255,255,.06)}
+.msg{font-size:12.5px;color:#8892a2;line-height:1.55;margin-bottom:10px}
+.msg .fn{color:#e0e4ec;font-style:italic;font-weight:600}
+.actions{display:flex;gap:8px}
+.btn{font-family:'Inter',sans-serif;font-size:10.5px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;padding:7px 16px;border-radius:6px;border:1px solid transparent;cursor:pointer;transition:all .2s;line-height:1}
+.btn-primary{background:rgba(78,180,196,.8);color:#fff;border-color:rgba(78,180,196,.85)}
+.btn-primary:hover{background:rgba(78,200,210,1);box-shadow:0 2px 12px rgba(78,205,196,.3);transform:translateY(-1px)}
+.btn-secondary{background:rgba(255,255,255,.05);color:#a0a8b8;border-color:rgba(255,255,255,.1)}
+.btn-secondary:hover{background:rgba(255,255,255,.1);color:#d0d4dc;transform:translateY(-1px)}
+</style>
+</head>
+<body>
+<div class="card">
+  <div class="icon">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9 12l2 2 4-4"/></svg>
+  </div>
+  <div class="body">
+    <div class="header">
+      <span class="title">Safe Download</span>
+      <span class="badge">SAFE</span>
+      <button class="close" id="btn-close">×</button>
+    </div>
+    <p class="msg">Document <span class="fn" id="filename">v2.pdf</span> has been verified as safe.</p>
+    <div class="actions">
+      <button class="btn btn-primary" id="btn-open">OPEN FILE</button>
+      <button class="btn btn-secondary" id="btn-details">DETAILS</button>
+    </div>
+  </div>
+</div>
+<script>
+/**
+ * CONDITION: When user downloads ANY file and scan result = safe.
+ * TRIGGER: AFTER Scan Complete notification (1.5s delay).
+ * FLOW: Download → Scan Complete (first) → Safe Download (second).
+ * SUPPORTED: PDF, DOCX, XLSX, ZIP, EXE, images — all browser downloads.
+ */
+(function(){
+  const params = new URLSearchParams(location.search);
+  const fn = params.get('filename');
+  const dlId = params.get('downloadId');
+  if(fn) document.getElementById('filename').textContent = fn;
+  document.getElementById('btn-open').onclick = ()=>{ sendAction('open-file'); window.close(); };
+  document.getElementById('btn-details').onclick = ()=>{ sendAction('details'); window.close(); };
+  document.getElementById('btn-close').onclick = ()=> window.close();
+  setTimeout(()=> window.close(), 12000);
+  function sendAction(action){
+    try{ chrome.runtime.sendMessage({type:'SENTINEL_NOTIFICATION_ACTION',action,kind:'safe_download',filename:fn,downloadId:dlId?Number(dlId):null}); }catch{}
+  }
+})();
+</script>
+</body>
+</html>

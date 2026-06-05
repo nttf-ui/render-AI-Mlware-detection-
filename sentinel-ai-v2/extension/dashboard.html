@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html class="dark" lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+  <title>Sentinel AI — Dashboard</title>
+  <link rel="icon" type="image/png" href="icons/icon48.png"/>
+  <style>
+    .material-symbols-outlined {
+      font-variation-settings: "FILL" 0, "wght" 400, "GRAD" 0, "opsz" 24;
+    }
+
+    .glass-card,
+    .glass-panel {
+      background: rgba(49, 53, 63, 0.6);
+      backdrop-filter: blur(12px);
+    }
+
+    .glow-primary {
+      filter: drop-shadow(0 0 8px rgba(0, 210, 255, 0.4));
+    }
+
+    body {
+      background: #0f131c;
+      color: #dfe2ef;
+    }
+
+    .chart-canvas {
+      width: 100%;
+      height: 260px;
+      display: block;
+    }
+
+    .mini-canvas {
+      width: 100%;
+      height: 74px;
+      display: block;
+    }
+  </style>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap"
+    rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="tailwind.css" />
+</head>
+
+<body class="bg-[#0f131c] text-[#dfe2ef] font-['Inter'] overflow-x-hidden">
+
+  <aside
+    class="h-screen w-64 fixed left-0 top-0 bg-[#181b25] flex flex-col py-6 shadow-[32px_0px_64px_rgba(0,0,0,0.4)] z-50">
+    <div class="px-6 mb-6">
+      <div class="flex items-center gap-3">
+        <div class="w-9 h-9 rounded-lg bg-gradient-to-br from-[#00d2ff] to-[#a5e7ff] flex items-center justify-center">
+          <img src="icons/icon48.png" alt="Sentinel AI Logo" class="w-5 h-5 object-contain"/>
+        </div>
+        <div class="flex flex-col">
+          <span class="text-xl font-bold tracking-tighter text-[#a5e7ff]">Sentinel AI</span>
+          <span class="text-[9px] font-medium tracking-tight text-[#dfe2ef] opacity-50 uppercase">AI Powered Malware
+            Detection</span>
+        </div>
+      </div>
+    </div>
+    <nav class="flex-1 px-4 space-y-0.5 overflow-y-auto">
+      <a class="flex items-center gap-3 px-4 py-3 text-[#a5e7ff] border-l-2 border-[#a5e7ff] bg-gradient-to-r from-[#a5e7ff1a] to-transparent text-sm font-medium tracking-tight transition-all duration-300"
+        href="dashboard.html"><span class="material-symbols-outlined"
+          style="font-variation-settings: 'FILL' 1;">dashboard</span>Dashboard</a>
+            <a class="flex items-center gap-3 px-4 py-3 text-[#dfe2ef] opacity-70 hover:bg-[#31353f] hover:text-[#00d2ff] transition-all duration-300 text-sm font-medium tracking-tight"
+        href="scan.html"><span class="material-symbols-outlined">biotech</span>Scan</a>
+      <a class="flex items-center gap-3 px-4 py-3 text-[#dfe2ef] opacity-70 hover:bg-[#31353f] hover:text-[#00d2ff] transition-all duration-300 text-sm font-medium tracking-tight"
+        href="reports.html"><span class="material-symbols-outlined">analytics</span>Reports</a>
+      <a class="flex items-center gap-3 px-4 py-3 text-[#dfe2ef] opacity-70 hover:bg-[#31353f] hover:text-[#00d2ff] transition-all duration-300 text-sm font-medium tracking-tight"
+        href="ads_tracker.html"><span class="material-symbols-outlined">target</span>Ads & Trackers</a>
+      <a class="flex items-center gap-3 px-4 py-3 text-[#dfe2ef] opacity-70 hover:bg-[#31353f] hover:text-[#00d2ff] transition-all duration-300 text-sm font-medium tracking-tight"
+        href="download_protection.html"><span class="material-symbols-outlined">download</span>Downloads</a>
+      <a class="flex items-center gap-3 px-4 py-3 text-[#dfe2ef] opacity-70 hover:bg-[#31353f] hover:text-[#00d2ff] transition-all duration-300 text-sm font-medium tracking-tight"
+        href="settings.html"><span class="material-symbols-outlined">settings</span>Settings</a>
+    </nav>
+    <div class="px-4 mt-4 space-y-2">
+      <a href="scan.html"
+        class="block w-full py-2.5 text-center bg-[#00d2ff] text-[#003543] font-bold text-xs uppercase tracking-widest rounded-lg hover:brightness-110 transition-all glow-primary">
+        Quick Scan
+      </a>
+</div>
+  </aside>
+
+  <header
+    class="fixed top-0 right-0 left-64 h-16 bg-[#0f131c]/70 backdrop-blur-xl flex items-center justify-between px-8 z-40 border-b border-white/5">
+    <div class="flex items-center gap-5">
+      <div class="flex items-center gap-2">
+        <div class="relative flex items-center justify-center">
+          <div class="absolute w-4 h-4 bg-[#2ae500]/20 rounded-full animate-ping"></div>
+          <div id="backend-indicator" class="w-2 h-2 bg-[#2ae500] rounded-full"></div>
+        </div>
+        <span id="backend-label" class="text-xs font-semibold uppercase tracking-widest text-[#39ff14]">System
+          Protected</span>
+      </div>
+      <div class="h-4 w-px bg-white/10"></div>
+      <div class="text-xs text-[#859399]" id="dashboard-last-sync">Syncing telemetry…</div>
+    </div>
+    <div class="flex items-center gap-4">
+      <a href="user_profile.html" class="flex items-center gap-3 hover:opacity-80 transition-opacity">
+        <div class="text-right">
+          <p class="text-[10px] font-bold text-[#dfe2ef] uppercase tracking-tight">User Name</p>
+        </div>
+        <img alt="User Profile" class="w-8 h-8 rounded-full border border-[#a5e7ff]/20" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBEISmN5VzpVsk0H2PZn3uT0LQS469wQho7fb569QMsQyoipUxOsQ5NEF3RpclG1dBoSu24j95O8zRFyMLhtQk-pkYxmwXzv_kBjcRLp2YaFMGl5YctEpHEOIM8kMVpionidxIJiYaAsHerAsPJllTXcQ9aBr07WSkbdJkOK8GaEO3MT7fgXGOA1uNE3BF6a9ooLpdm5W1bu0tMR7I7EUpnsNmu-GAmQKbwPPDtYa9RJ_xRkQVXGyNfoeYdEGR8t8WdmgjPvDlwsXQ" />
+      </a>
+    </div>  </header>
+
+  <main class="ml-64 pt-20 p-8 min-h-screen space-y-8">
+  <section class="grid grid-cols-1 md:grid-cols-2 gap-4">
+      <div class="glass-card rounded-xl p-5 border border-white/5">
+        <p class="text-[10px] uppercase tracking-widest text-[#859399] mb-1">Threats Blocked</p>
+        <p id="metric-threats-blocked" class="text-3xl font-bold text-[#dfe2ef]">0</p>
+        <p class="text-[10px] text-[#859399] mt-2">Malware + phishing blocked</p>
+      </div>
+      <div class="glass-card rounded-xl p-5 border border-white/5">
+        <p class="text-[10px] uppercase tracking-widest text-[#859399] mb-1">Malware Detections</p>
+        <p id="metric-malware-detected" class="text-3xl font-bold text-[#ffb4ab]">0</p>
+        <p class="text-[10px] text-[#859399] mt-2">High-risk outcomes from scans</p>
+      </div>
+      <div class="glass-card rounded-xl p-5 border border-white/5">
+        <p class="text-[10px] uppercase tracking-widest text-[#859399] mb-1">Suspicious URLs</p>
+        <p id="metric-suspicious-urls" class="text-3xl font-bold text-[#ffa500]">0</p>
+        <p class="text-[10px] text-[#859399] mt-2">Needs caution / review</p>
+      </div>
+      <div class="glass-card rounded-xl p-5 border border-white/5">
+        <p class="text-[10px] uppercase tracking-widest text-[#859399] mb-1">Network Security</p>
+        <p id="metric-network-score" class="text-3xl font-bold text-[#39ff14]">100%</p>
+        <div class="h-2 bg-[#2a2f3a] rounded-full mt-3 overflow-hidden">
+          <div id="metric-network-bar" class="h-full bg-[#39ff14]" style="width:100%"></div>
+        </div>
+        <p id="metric-network-label" class="text-[10px] text-[#859399] mt-2">Optimal</p>
+      </div>
+    </section>
+
+    <section class="glass-card rounded-xl p-6 border border-white/5">
+      <div class="flex items-center justify-between mb-4">
+        <div>
+          <h2 class="text-lg font-semibold">Threat Activity Over Time</h2>
+          <p class="text-xs text-[#859399]">Live trend from scan history</p>
+        </div>
+        <div class="flex items-center gap-4 text-[10px] uppercase tracking-widest text-[#859399]">
+          <span class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-[#00d2ff]"></span>Normal
+            Traffic</span>
+          <span class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-[#ff4444]"></span>Attack
+            Vectors</span>
+        </div>
+      </div>
+      <canvas id="threat-activity-chart" class="chart-canvas" width="1200" height="260"></canvas>
+      <div id="threat-x-axis" class="flex justify-between mt-2 text-[10px] text-[#859399] uppercase tracking-widest">
+        <span>-24h</span><span>-18h</span><span>-12h</span><span>-6h</span><span>Now</span>
+      </div>
+    </section>
+
+    <section class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+      <div class="glass-card rounded-xl p-5 border border-white/5">
+        <div class="flex items-center justify-between">
+          <p class="text-[10px] uppercase tracking-widest text-[#859399]">Ads & Trackers Blocked</p>
+          <span class="material-symbols-outlined text-[#00d2ff]">target</span>
+        </div>
+        <p id="metric-ads-trackers" class="text-2xl font-bold mt-2">0</p>
+        <canvas id="ads-bar-chart" class="mini-canvas" width="340" height="74"></canvas>
+      </div>
+      <div class="glass-card rounded-xl p-5 border border-white/5">
+        <div class="flex items-center justify-between">
+          <p class="text-[10px] uppercase tracking-widest text-[#859399]">Phishing Attempts</p>
+          <span class="material-symbols-outlined text-[#ff6b35]">alternate_email</span>
+        </div>
+        <p id="metric-phishing-attempts" class="text-2xl font-bold mt-2">0</p>
+        <canvas id="phishing-bar-chart" class="mini-canvas" width="340" height="74"></canvas>
+      </div>
+      <div class="glass-card rounded-xl p-5 border border-white/5">
+        <div class="flex items-center justify-between">
+          <p class="text-[10px] uppercase tracking-widest text-[#859399]">Traffic Health</p>
+          <span class="material-symbols-outlined text-[#39ff14]">monitor_heart</span>
+        </div>
+        <p class="text-sm mt-2"><span id="metric-safe-traffic" class="font-bold">0</span> safe pages scanned</p>
+        <p class="text-sm"><span id="metric-total-scans" class="font-bold">0</span> total scans recorded</p>
+        <p class="text-[10px] text-[#859399] mt-3">Score is based on ratio of safe vs threat outcomes.</p>
+      </div>
+    </section>
+
+    <section class="glass-card rounded-xl border border-white/5 overflow-hidden">
+      <div class="px-6 py-4 border-b border-white/5 flex items-center justify-between">
+        <h3 class="text-sm font-semibold">Recent Detection Activity</h3>
+        <span class="text-[10px] uppercase tracking-widest text-[#859399]">Latest 12</span>
+      </div>
+      <div class="overflow-x-auto">
+        <table class="w-full text-left">
+          <thead class="bg-[#1b202b] text-[10px] uppercase tracking-widest text-[#859399]">
+            <tr>
+              <th class="px-6 py-3">URL</th>
+              <th class="px-6 py-3">Label</th>
+              <th class="px-6 py-3">Risk</th>
+              <th class="px-6 py-3 text-right">Time</th>
+            </tr>
+          </thead>
+          <tbody id="recent-events-body" class="text-xs">
+            <tr>
+              <td class="px-6 py-3 text-[#859399]" colspan="4">No activity yet.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+    <script src="ui-common.js"></script>
+  <script src="dashboard.js"></script>
+</body>
+
+</html>
+
+
+
+
+
+

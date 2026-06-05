@@ -1,0 +1,1 @@
+{"scan_type": "url", "input_data": "https://x.com", "model_label": "safe", "correct_label": "phishing", "notes": "", "timestamp": 1777353590, "ip": "testclient"}

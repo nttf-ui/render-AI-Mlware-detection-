@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html class="dark" lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sentinel AI - Scan</title>
+  <style>
+    .material-symbols-outlined {
+      font-variation-settings: "FILL" 0, "wght" 400, "GRAD" 0, "opsz" 24;
+    }
+    .glow-primary { filter: drop-shadow(0 0 8px rgba(0,210,255,0.4)); }
+    .glass-card, .glass-panel { background: rgba(49,53,63,0.6); backdrop-filter: blur(12px); }
+    .pulse-secondary { animation: pulse-green 2s ease-in-out infinite; }
+    @keyframes pulse-green { 0%,100%{opacity:1;} 50%{opacity:0.4;} }
+    body { background: #0f131c; color: #dfe2ef; }
+    nav::-webkit-scrollbar { width: 3px; }
+    nav::-webkit-scrollbar-thumb { background: rgba(165,231,255,0.1); border-radius: 2px; }
+  </style>
+  <link rel="stylesheet" href="tailwind.css" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" />
+</head>
+<body class="bg-[#0f131c] text-[#dfe2ef] font-['Inter'] overflow-x-hidden">
+  <aside class="h-screen w-64 fixed left-0 top-0 bg-[#181b25] flex flex-col py-6 shadow-[32px_0px_64px_rgba(0,0,0,0.4)] z-50">
+    <div class="px-6 mb-6">
+      <div class="flex items-center gap-3">
+        <div class="w-9 h-9 rounded-lg bg-gradient-to-br from-[#00d2ff] to-[#a5e7ff] flex items-center justify-center">
+          <img src="icons/icon48.png" alt="Sentinel AI Logo" class="w-5 h-5 object-contain"/>
+        </div>
+        <div class="flex flex-col">
+          <span class="text-xl font-bold tracking-tighter text-[#a5e7ff]">Sentinel AI</span>
+          <span class="text-[9px] font-medium tracking-tight text-[#dfe2ef] opacity-50 uppercase">AI Powered Malware Detection</span>
+        </div>
+      </div>
+    </div>
+
+    <nav class="flex-1 px-4 space-y-0.5 overflow-y-auto">
+      <a class="flex items-center gap-3 px-4 py-3 text-[#dfe2ef] opacity-70 hover:bg-[#31353f] hover:text-[#00d2ff] transition-all duration-300 text-sm font-medium tracking-tight" href="dashboard.html"><span class="material-symbols-outlined">dashboard</span>Dashboard</a>
+      <a class="flex items-center gap-3 px-4 py-3 text-[#a5e7ff] border-l-2 border-[#a5e7ff] bg-gradient-to-r from-[#a5e7ff1a] to-transparent text-sm font-medium tracking-tight transition-all duration-300" href="scan.html"><span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">biotech</span>Scan</a>
+      <a class="flex items-center gap-3 px-4 py-3 text-[#dfe2ef] opacity-70 hover:bg-[#31353f] hover:text-[#00d2ff] transition-all duration-300 text-sm font-medium tracking-tight" href="reports.html"><span class="material-symbols-outlined">analytics</span>Reports</a>
+      <a class="flex items-center gap-3 px-4 py-3 text-[#dfe2ef] opacity-70 hover:bg-[#31353f] hover:text-[#00d2ff] transition-all duration-300 text-sm font-medium tracking-tight" href="ads_tracker.html"><span class="material-symbols-outlined">target</span>Ads & Trackers</a>
+      <a class="flex items-center gap-3 px-4 py-3 text-[#dfe2ef] opacity-70 hover:bg-[#31353f] hover:text-[#00d2ff] transition-all duration-300 text-sm font-medium tracking-tight" href="download_protection.html"><span class="material-symbols-outlined">download</span>Downloads</a>
+<a class="flex items-center gap-3 px-4 py-3 text-[#dfe2ef] opacity-70 hover:bg-[#31353f] hover:text-[#00d2ff] transition-all duration-300 text-sm font-medium tracking-tight" href="settings.html"><span class="material-symbols-outlined">settings</span>Settings</a>
+    </nav>
+
+    <div class="px-4 mt-4 space-y-2">
+      <a href="scan.html" class="block w-full py-2.5 text-center bg-[#00d2ff] text-[#003543] font-bold text-xs uppercase tracking-widest rounded-lg hover:brightness-110 transition-all glow-primary">Quick Scan</a>
+</div>
+  </aside>
+
+  <header class="fixed top-0 right-0 left-64 h-16 bg-[#0f131c]/70 backdrop-blur-xl flex items-center justify-between px-8 z-40 border-b border-white/5">
+    <div class="flex items-center gap-5">
+      <div class="flex items-center gap-2">
+        <div class="relative flex items-center justify-center">
+          <div class="absolute w-4 h-4 bg-[#2ae500]/20 rounded-full animate-ping"></div>
+          <div id="backend-indicator" class="w-2 h-2 bg-[#2ae500] rounded-full"></div>
+        </div>
+        <span id="backend-label" class="text-xs font-semibold uppercase tracking-widest text-[#39ff14]">Protected</span>
+      </div>
+      <div class="h-4 w-px bg-white/10"></div>
+      <span class="text-xs text-[#859399]">Scan Console</span>
+    </div>
+
+    <div class="flex items-center gap-4">
+      <a href="user_profile.html" class="flex items-center gap-3 hover:opacity-80 transition-opacity">
+        <div class="text-right">
+          <p class="text-[10px] font-bold uppercase tracking-tight">User Name</p>
+</div>
+        <img alt="Admin" class="w-8 h-8 rounded-full border border-[#a5e7ff]/20" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBEISmN5VzpVsk0H2PZn3uT0LQS469wQho7fb569QMsQyoipUxOsQ5NEF3RpclG1dBoSu24j95O8zRFyMLhtQk-pkYxmwXzv_kBjcRLp2YaFMGl5YctEpHEOIM8kMVpionidxIJiYaAsHerAsPJllTXcQ9aBr07WSkbdJkOK8GaEO3MT7fgXGOA1uNE3BF6a9ooLpdm5W1bu0tMR7I7EUpnsNmu-GAmQKbwPPDtYa9RJ_xRkQVXGyNfoeYdEGR8t8WdmgjPvDlwsXQ" />
+      </a>
+    </div>
+  </header>
+
+  <main class="pl-64 pt-16 min-h-screen">
+    <div class="p-8 max-w-7xl mx-auto">
+      <div class="mb-8">
+        <h1 class="text-4xl font-bold tracking-tight mb-2">Initiate Intelligence Scan</h1>
+        <p class="text-[#a8b4c4] max-w-2xl">Run quick, full, custom URL, and text scans with live risk scoring. Scans detect and report threats without blocking the page or download.</p>
+      </div>
+
+      <div class="grid grid-cols-12 gap-6">
+        <div class="col-span-12 lg:col-span-8 grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div class="group relative p-8 rounded-xl bg-[#1c1f29] border border-white/5 hover:bg-[#222632] transition-all duration-300">
+            <div class="absolute top-4 right-4 px-2 py-1 bg-[#00d2ff]/10 border border-[#00d2ff]/20 rounded text-[10px] font-bold text-[#a5e7ff] tracking-widest uppercase">Recommended</div>
+            <div class="mb-6 h-12 w-12 rounded-lg bg-[#00d2ff]/10 flex items-center justify-center text-[#a5e7ff]">
+              <span class="material-symbols-outlined text-3xl">bolt</span>
+            </div>
+            <h3 class="text-xl font-bold mb-2">Quick Scan</h3>
+            <p class="text-sm text-[#98a7b3] mb-6">Scans active browsing context and recent activity only (recent tabs/pages, recent history, and recent downloads) for fast results.</p>
+            <button id="quick-scan-btn" class="px-6 py-2 rounded-lg bg-[#00d2ff] text-[#003543] text-xs font-bold uppercase tracking-widest transition-transform active:scale-95 glow-primary">Start Now</button>
+          </div>
+
+          <div class="group relative p-8 rounded-xl bg-[#1c1f29] border border-white/5 hover:bg-[#222632] transition-all duration-300">
+            <div class="mb-6 h-12 w-12 rounded-lg bg-[#a5e7ff]/10 flex items-center justify-center text-[#a5e7ff]">
+              <span class="material-symbols-outlined text-3xl">biotech</span>
+            </div>
+            <h3 class="text-xl font-bold mb-2">Full System Scan</h3>
+            <p class="text-sm text-[#98a7b3] mb-6">Deep scan across all open tabs/resources, telemetry, and browser history/download usage up to about 60 days.</p>
+            <button id="full-scan-btn" class="px-6 py-2 rounded-lg border border-[#a5e7ff]/30 text-[#a5e7ff] text-xs font-bold uppercase tracking-widest hover:bg-[#a5e7ff]/5 transition-all">Queue Analysis</button>
+          </div>
+
+          <div class="col-span-1 md:col-span-2 p-8 rounded-xl bg-[#1c1f29] border border-white/5">
+            <div class="flex items-center gap-4 mb-6">
+              <div class="h-12 w-12 rounded-lg bg-[#39ff14]/10 flex items-center justify-center text-[#39ff14]">
+                <span class="material-symbols-outlined text-3xl">link</span>
+              </div>
+              <div>
+                <h3 class="text-xl font-bold">Custom URL Scan</h3>
+                <p class="text-sm text-[#98a7b3]">Scan a specific URL and stream the result into live telemetry.</p>
+              </div>
+            </div>
+            <div class="relative flex items-center">
+              <input id="url-input" class="w-full bg-[#31353f]/70 border border-white/10 rounded-xl py-4 pl-6 pr-32 text-[#dfe2ef] placeholder:text-[#859399] focus:outline-none focus:ring-1 focus:ring-[#a5e7ff]/50" placeholder="https://suspicious-target.com/payload..." type="text" />
+              <button id="scan-url-btn" class="absolute right-2 px-6 py-2.5 rounded-lg bg-[#00d2ff] text-[#003543] text-xs font-bold uppercase tracking-widest">Scan URL</button>
+            </div>
+            <div id="url-result" class="mt-4"></div>
+          </div>
+
+          <div class="col-span-1 md:col-span-2 p-10 rounded-xl bg-[#161a23] border border-white/5 flex flex-col items-center justify-center relative overflow-hidden">
+            <div class="absolute inset-0 bg-gradient-to-b from-[#00d2ff]/5 to-transparent"></div>
+            <div class="relative w-48 h-48 mb-8 flex items-center justify-center">
+              <svg class="w-full h-full transform -rotate-90">
+                <circle class="text-[#31353f]" cx="96" cy="96" fill="transparent" r="88" stroke="currentColor" stroke-width="4"></circle>
+                <circle id="scan-progress-ring" class="text-[#00d2ff] drop-shadow-[0_0_8px_rgba(0,210,255,0.6)]" cx="96" cy="96" fill="transparent" r="88" stroke="currentColor" stroke-dasharray="552.92" stroke-dashoffset="552.92" stroke-width="4"></circle>
+              </svg>
+              <div class="absolute inset-0 flex flex-col items-center justify-center">
+                <span id="scan-progress-text" class="text-4xl font-extrabold">0%</span>
+                <span class="text-[10px] uppercase tracking-widest text-[#859399] font-bold">Progress</span>
+              </div>
+              <div class="absolute w-40 h-40 rounded-full border border-[#00d2ff]/20 animate-ping"></div>
+            </div>
+            <div class="text-center z-10">
+              <h4 id="scan-stage-label" class="text-lg font-semibold flex items-center justify-center gap-2">
+                <span class="w-2 h-2 rounded-full bg-[#00d2ff] pulse-secondary"></span>
+                Ready to Scan
+              </h4>
+              <p id="scan-target-label" class="text-sm text-[#859399] mt-1 font-mono">No active scan</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-span-12 lg:col-span-4 flex flex-col gap-6">
+          <div class="p-8 rounded-xl bg-[#1c1f29] border border-white/5">
+            <div class="flex justify-between items-start mb-6">
+              <div>
+                <p class="text-[10px] font-bold uppercase tracking-widest text-[#a5e7ff] mb-1">Neural Fidelity</p>
+                <h3 class="text-2xl font-bold">AI Confidence</h3>
+              </div>
+              <span class="material-symbols-outlined text-[#a5e7ff] text-3xl" style="font-variation-settings: 'FILL' 1;">psychology</span>
+            </div>
+            <div id="scan-confidence-text" class="text-5xl font-extrabold mb-2 tracking-tighter">0%</div>
+            <p id="scan-confidence-caption" class="text-sm text-[#98a7b3] mb-6">Awaiting scan telemetry.</p>
+            <div class="h-1.5 w-full bg-[#31353f] rounded-full overflow-hidden">
+              <div id="scan-confidence-bar" class="h-full bg-gradient-to-r from-[#00d2ff] to-[#a5e7ff] shadow-[0_0_10px_rgba(0,210,255,0.5)]" style="width:0%"></div>
+            </div>
+          </div>
+
+          <div class="p-8 rounded-xl bg-[#1c1f29] border border-white/5 flex-1">
+            <h3 class="text-lg font-bold mb-6 flex items-center justify-between">
+              Real-time Results
+              <span id="scan-session-id" class="text-[10px] font-medium text-[#859399]">Session ID: -</span>
+            </h3>
+            <div class="space-y-4">
+              <div id="scan-safe-card" tabindex="0" role="button" title="Show scanned safe items" class="p-4 rounded-lg bg-[#151922] flex items-center justify-between border-l-4 border-[#39ff14]/50 cursor-pointer hover:bg-[#1a2130] transition-colors focus:outline-none focus:ring-1 focus:ring-[#39ff14]/40">
+                <div class="flex items-center gap-3">
+                  <span class="material-symbols-outlined text-[#39ff14]">check_circle</span>
+                  <span class="text-sm font-semibold uppercase tracking-wider">Safe</span>
+                </div>
+                <span id="scan-safe-count" class="text-xl font-bold text-[#39ff14]">0</span>
+              </div>
+              <div id="scan-suspicious-card" tabindex="0" role="button" title="Show scanned suspicious items" class="p-4 rounded-lg bg-[#151922] flex items-center justify-between border-l-4 border-[#ffa500]/50 cursor-pointer hover:bg-[#1a2130] transition-colors focus:outline-none focus:ring-1 focus:ring-[#ffa500]/40">
+                <div class="flex items-center gap-3">
+                  <span class="material-symbols-outlined text-[#ffa500]">warning</span>
+                  <span class="text-sm font-semibold uppercase tracking-wider">Suspicious</span>
+                </div>
+                <span id="scan-suspicious-count" class="text-xl font-bold text-[#ffa500]">0</span>
+              </div>
+              <div id="scan-dangerous-card" tabindex="0" role="button" title="Show scanned dangerous items" class="p-4 rounded-lg bg-[#151922] flex items-center justify-between border-l-4 border-[#ff4444]/50 cursor-pointer hover:bg-[#1a2130] transition-colors focus:outline-none focus:ring-1 focus:ring-[#ff4444]/40">
+                <div class="flex items-center gap-3">
+                  <span class="material-symbols-outlined text-[#ff4444]">dangerous</span>
+                  <span class="text-sm font-semibold uppercase tracking-wider">Dangerous</span>
+                </div>
+                <span id="scan-dangerous-count" class="text-xl font-bold text-[#ff4444]">0</span>
+              </div>
+            </div>
+            <div class="mt-10 pt-6 border-t border-white/10">
+              <div class="flex items-center gap-3 text-[#859399]">
+                <span class="material-symbols-outlined text-sm">info</span>
+                <p id="scan-status-note" class="text-xs italic leading-relaxed">System is in observation mode. No active scan running.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="relative rounded-xl overflow-hidden h-40 group border border-white/5">
+            <img alt="Digital circuitry" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCF7xbJ4AAyI1PmaOS78b5S_b8s-gDrqqujyITUdyn6cf0zuGgasRKpUZx0y9oAX9RHxvAgRUhsswYLm3_teM-O4DEX7RSAJ48D6Tc35oXs5C8lvHyb36XN03M42DpPjbMNbCkitDyglWyi4LGKS1ytHjSTd4l6QHPMnxi9uiLF0uztq-g71hCfV5dPDmEklcXB4j8hXm2SrzAkgFnb2vpw43CcsS8saF8QOnVUmXmT0iszYGLXxY9fRABq43xKc_NsbnQOBqMMZb8" />
+            <div class="absolute inset-0 bg-[#111620]/80 backdrop-blur-[2px] flex flex-col justify-center p-6">
+              <span class="text-[10px] font-bold uppercase tracking-widest text-[#a5e7ff] mb-1">Engine Cluster</span>
+              <h4 class="text-lg font-bold">Sentinel Core v2</h4>
+              <div class="flex items-center gap-2 mt-2">
+                <div class="flex gap-0.5">
+                  <div class="w-1 h-3 bg-[#39ff14]"></div>
+                  <div class="w-1 h-3 bg-[#39ff14]"></div>
+                  <div class="w-1 h-3 bg-[#39ff14]"></div>
+                  <div class="w-1 h-3 bg-[#31353f]"></div>
+                </div>
+                <span class="text-[10px] font-mono text-[#39ff14]">LOAD: LIVE</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="mt-6 p-8 rounded-xl bg-[#1c1f29] border border-white/5">
+        <div class="flex items-center gap-4 mb-6">
+          <div class="h-10 w-10 rounded-lg bg-[#c084fc]/10 flex items-center justify-center">
+            <span class="material-symbols-outlined text-[#c084fc] text-2xl">mail</span>
+          </div>
+          <div>
+            <h3 class="text-lg font-bold">Text / Email Phishing Scanner</h3>
+            <p class="text-xs text-[#859399]">Paste suspicious email content, messages, or text to detect phishing and social engineering.</p>
+          </div>
+        </div>
+        <textarea id="text-input" class="w-full h-32 bg-[#31353f]/70 border border-white/10 rounded-xl py-4 px-6 text-[#dfe2ef] placeholder:text-[#859399] focus:outline-none focus:ring-1 focus:ring-[#c084fc]/50 resize-y text-sm" placeholder="Paste suspicious email content, chat message, or webpage text here..."></textarea>
+        <div class="flex items-center gap-3 mt-3">
+          <select id="text-context" class="bg-[#31353f]/70 border border-white/10 rounded-lg py-2 px-3 text-xs text-[#dfe2ef] focus:outline-none">
+            <option value="email">Email</option>
+            <option value="webpage">Webpage</option>
+            <option value="general">General Text</option>
+          </select>
+          <button id="scan-text-btn" class="px-6 py-2.5 rounded-lg bg-[#c084fc]/10 border border-[#c084fc]/20 text-[#c084fc] text-xs font-bold uppercase tracking-widest hover:bg-[#c084fc]/20 transition-all">Scan Text</button>
+        </div>
+        <div id="text-result" class="mt-4"></div>
+      </div>
+    </div>
+  </main>
+
+  <div id="scan-details-modal" class="fixed inset-0 z-[80] hidden">
+    <div id="scan-details-backdrop" class="absolute inset-0 bg-[#0f131c]/95"></div>
+    <div class="absolute inset-0 flex items-start justify-end p-6 pt-20">
+      <div class="w-full max-w-md max-h-[60vh] rounded-lg bg-[#181b25] border border-[#31353f] shadow-[0_18px_55px_rgba(0,0,0,0.75)] overflow-hidden">
+        <div class="flex items-center justify-between px-3.5 py-2.5 bg-[#1c1f29] border-b border-[#31353f]">
+          <div>
+            <h4 id="scan-modal-title" class="text-sm font-bold text-[#dfe2ef]">Scan Details</h4>
+            <p id="scan-modal-meta" class="text-[10px] text-[#a8b4c4] mt-0.5">Session details</p>
+          </div>
+          <button id="scan-modal-close" class="w-7 h-7 rounded-md border border-[#4b5565] bg-[#151922] text-[#dfe2ef] hover:bg-[#222632] transition-colors" title="Close">
+            <span class="material-symbols-outlined text-base">close</span>
+          </button>
+        </div>
+        <div class="px-3.5 py-2 bg-[#151922] border-b border-[#31353f] text-[10px] leading-relaxed text-[#a5e7ff]">
+          <span id="scan-modal-summary">No data</span>
+        </div>
+        <div id="scan-modal-list" class="p-3 overflow-y-auto max-h-[40vh] space-y-2 bg-[#181b25] text-[11px] text-[#dfe2ef]"></div>
+      </div>
+    </div>
+  </div>
+
+    <script src="ui-common.js"></script>
+  <script src="scan.js"></script>
+</body>
+</html>
+
+
+
+
+

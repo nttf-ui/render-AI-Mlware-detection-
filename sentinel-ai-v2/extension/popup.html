@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=380, initial-scale=1.0"/>
+<title>Sentinel AI</title>
+<link rel="icon" type="image/png" href="icons/icon48.png"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="tailwind.css"/>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{width:380px;min-height:520px;background:#0f131c;color:#dfe2ef;font-family:'Inter',sans-serif;overflow-x:hidden;}
+  .material-symbols-outlined{font-variation-settings:'FILL' 0,'wght' 400,'GRAD' 0,'opsz' 24;font-size:20px;}
+  .mat-fill{font-variation-settings:'FILL' 1,'wght' 400,'GRAD' 0,'opsz' 24;}
+  .glass{background:rgba(38,42,52,0.85);backdrop-filter:blur(12px);}
+  .nav-item{transition:all 0.2s ease;border:1px solid rgba(255,255,255,0.05);}
+  .nav-item:hover{background:rgba(165,231,255,0.08);border-color:rgba(165,231,255,0.15);}
+  .grid-bg{background-image:linear-gradient(rgba(165,231,255,0.03) 1px,transparent 1px),linear-gradient(90deg,rgba(165,231,255,0.03) 1px,transparent 1px);background-size:20px 20px;}
+  @keyframes pulse-ring{0%{transform:scale(1);opacity:0.8;}100%{transform:scale(2.2);opacity:0;}}
+  .pulse-ring::after{content:'';position:absolute;inset:-3px;border-radius:50%;background:rgba(57,255,20,0.25);animation:pulse-ring 2s ease-out infinite;}
+  @keyframes scan-fill{from{width:0%;}to{width:94%;}}
+  .scan-bar{animation:scan-fill 3s ease-out 0.5s both;}
+  #warnings-box{display:none;}
+  .risk-ring{stroke-dasharray:282;stroke-dashoffset:28;transition:stroke-dashoffset 0.8s ease, stroke 0.4s ease;}
+
+  /* Auth overlay — shown when not logged in */
+  .auth-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    background: rgba(10, 14, 23, 0.92);
+    backdrop-filter: blur(8px);
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+  }
+  .auth-overlay.visible { display: flex; }
+  .auth-overlay-card {
+    background: rgba(21, 26, 37, 0.95);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 20px;
+    padding: 28px 24px;
+    width: 100%;
+    max-width: 340px;
+    box-shadow: 0 12px 40px rgba(0,0,0,0.5);
+    text-align: center;
+  }
+  .auth-overlay-card .shield-icon {
+    width: 56px; height: 56px;
+    border-radius: 16px;
+    background: linear-gradient(135deg, #00d2ff, #7b2ff7);
+    display: flex; align-items: center; justify-content: center;
+    margin: 0 auto 16px;
+    box-shadow: 0 0 24px rgba(0,210,255,0.25);
+  }
+
+  /* Sign In button in header (when not logged in) */
+  .signin-header-btn {
+    display: none;
+    align-items: center;
+    gap: 5px;
+    padding: 4px 12px;
+    border-radius: 8px;
+    border: 1px solid rgba(0,210,255,0.3);
+    background: rgba(0,210,255,0.08);
+    color: #a5e7ff;
+    font-size: 10px;
+    font-weight: 700;
+    font-family: 'Inter', sans-serif;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+  .signin-header-btn:hover {
+    background: rgba(0,210,255,0.15);
+    border-color: rgba(0,210,255,0.5);
+    box-shadow: 0 0 12px rgba(0,210,255,0.15);
+  }
+  .signin-header-btn .material-symbols-outlined { font-size: 14px; }
+
+  /* Logged in user badge */
+  .user-badge {
+    display: none;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 10px;
+    border-radius: 8px;
+    background: rgba(42,229,0,0.06);
+    border: 1px solid rgba(42,229,0,0.15);
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .user-badge:hover {
+    background: rgba(42,229,0,0.1);
+    border-color: rgba(42,229,0,0.3);
+  }
+  .user-badge .user-name {
+    font-size: 10px;
+    font-weight: 700;
+    color: #39ff14;
+    max-width: 80px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .user-badge .material-symbols-outlined { font-size: 14px; color: #39ff14; }
+
+  /* Disabled overlay for features */
+  .feature-disabled-hint {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(15, 19, 28, 0.7);
+    border-radius: inherit;
+    opacity: 0;
+    transition: opacity 0.3s;
+    pointer-events: none;
+  }
+  .not-authenticated .nav-item { position: relative; }
+  .not-authenticated .feature-disabled-hint { opacity: 1; pointer-events: auto; }
+</style>
+</head>
+<body class="grid-bg">
+
+<!-- Header -->
+<div class="bg-[#181b25] px-4 py-3 flex items-center justify-between border-b border-white/5">
+  <div class="flex items-center gap-2.5">
+    <div class="w-7 h-7 rounded-lg bg-gradient-to-br from-[#00d2ff] to-[#a5e7ff] flex items-center justify-center flex-shrink-0">
+      <img src="icons/icon48.png" alt="Sentinel AI Logo" class="w-4 h-4 object-contain"/>
+    </div>
+    <div>
+      <div class="text-sm font-bold text-[#a5e7ff] tracking-tight leading-none">Sentinel AI</div>
+      <div class="text-[9px] text-[#dfe2ef]/40 uppercase tracking-widest leading-none mt-0.5">AI Powered Malware Detection</div>
+    </div>
+  </div>
+  <div class="flex items-center gap-2">
+    <!-- Sign In button (shown when not logged in) -->
+    <button id="signin-header-btn" class="signin-header-btn" title="Sign in to activate all features">
+      <span class="material-symbols-outlined">login</span>
+      Sign In
+    </button>
+    <!-- User badge (shown when logged in) -->
+    <a id="user-badge" class="user-badge" href="user_profile.html" target="_blank" title="View Profile">
+      <span class="material-symbols-outlined" style="font-variation-settings:'FILL' 1;">account_circle</span>
+      <span class="user-name" id="user-badge-name">User</span>
+    </a>
+    <div class="relative flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#2ae500]/10 border border-[#2ae500]/20">
+      <div class="relative w-2 h-2 pulse-ring" style="position:relative;">
+        <div id="backend-indicator" class="w-2 h-2 rounded-full bg-[#39ff14]"></div>
+      </div>
+      <span id="backend-label" class="text-[9px] font-bold text-[#39ff14] uppercase tracking-widest" style="filter:drop-shadow(0 0 6px rgba(57,255,20,0.5))">Protected</span>
+    </div>
+    <a href="dashboard.html" target="_blank" title="Open Dashboard" class="p-1.5 rounded-lg hover:bg-white/5 text-[#bbc9cf] hover:text-[#a5e7ff] transition-colors">
+      <span class="material-symbols-outlined" style="font-size:16px;">open_in_new</span>
+    </a>
+  </div>
+</div>
+
+<!-- Security Score Ring -->
+<div class="px-4 pt-4 pb-3">
+  <div class="glass rounded-2xl p-4 border border-white/5 flex items-center gap-4">
+    <div class="relative w-[72px] h-[72px] flex-shrink-0">
+      <svg class="w-full h-full -rotate-90" viewBox="0 0 100 100">
+        <circle cx="50" cy="50" r="45" fill="none" stroke="rgba(165,231,255,0.08)" stroke-width="8"/>
+        <circle id="score-ring" cx="50" cy="50" r="45" fill="none" stroke="#39ff14" stroke-width="8"
+          stroke-linecap="round" class="risk-ring" style="filter:drop-shadow(0 0 6px rgba(57,255,20,0.5))"/>
+      </svg>
+      <div class="absolute inset-0 flex flex-col items-center justify-center">
+        <span id="score-number" class="text-xl font-black text-[#dfe2ef] leading-none">—</span>
+        <span class="text-[8px] font-bold text-[#00d2ff] uppercase leading-none mt-0.5">Score</span>
+      </div>
+    </div>
+    <div class="flex-1 min-w-0">
+      <div id="status-text" class="text-sm font-bold text-[#dfe2ef] mb-1">Scanning…</div>
+      <div id="status-detail" class="text-[10px] text-[#bbc9cf] leading-tight mb-2">AI engine v2.4.0 analyzing current page.</div>
+      <div id="last-scan" class="text-[9px] text-[#859399]">Last scan: —</div>
+    </div>
+  </div>
+</div>
+
+<!-- Warnings Box -->
+<div id="warnings-box" class="mx-4 mb-3 glass rounded-xl p-3 border border-[#ffa500]/20 space-y-1.5"></div>
+
+<!-- Quick Stats -->
+<div class="px-4 pb-3">
+  <div class="grid grid-cols-3 gap-2">
+    <div class="glass rounded-xl p-3 border border-white/5 text-center">
+      <div id="stat-blocked" class="text-lg font-black text-[#dfe2ef]">0</div>
+      <div class="text-[8px] font-bold text-[#859399] uppercase tracking-wider mt-0.5">Blocked</div>
+    </div>
+    <div class="glass rounded-xl p-3 border border-[#ffb4ab]/10 text-center">
+      <div id="stat-malware" class="text-lg font-black text-[#ffb4ab]">0</div>
+      <div class="text-[8px] font-bold text-[#859399] uppercase tracking-wider mt-0.5">Malware</div>
+    </div>
+    <div class="glass rounded-xl p-3 border border-white/5 text-center">
+      <div id="stat-suspicious" class="text-lg font-black text-[#ffa500]">0</div>
+      <div class="text-[8px] font-bold text-[#859399] uppercase tracking-wider mt-0.5">Suspicious</div>
+    </div>
+  </div>
+</div>
+
+<!-- Scan Progress Bar -->
+<div class="px-4 pb-3">
+  <div class="glass rounded-xl p-3 border border-white/5">
+    <div class="flex items-center justify-between mb-2">
+      <span class="text-[10px] font-bold text-[#dfe2ef] uppercase tracking-wider">Browser Protection</span>
+      <span id="protection-status" class="text-[9px] font-bold text-[#39ff14]">Active</span>
+    </div>
+    <div class="h-1.5 bg-[#31353f] rounded-full overflow-hidden">
+      <div class="scan-bar h-full bg-gradient-to-r from-[#00d2ff] to-[#a5e7ff] rounded-full" style="box-shadow:0 0 6px rgba(0,210,255,0.5)"></div>
+    </div>
+    <div class="flex justify-between mt-1.5">
+      <span class="text-[8px] text-[#859399]">Monitoring URLs and downloads</span>
+      <span class="text-[8px] font-bold text-[#a5e7ff]">94%</span>
+    </div>
+  </div>
+</div>
+
+<!-- Navigation Grid -->
+<div class="px-4 pb-3">
+  <div class="grid grid-cols-4 gap-2">
+    <a href="dashboard.html" target="_blank" class="nav-item flex flex-col items-center gap-1 py-3 px-1 rounded-xl bg-[#a5e7ff]/5 border border-[#a5e7ff]/20">
+      <span class="material-symbols-outlined mat-fill text-[#a5e7ff]" style="font-size:19px;">dashboard</span>
+      <span class="text-[8px] font-bold text-[#a5e7ff] uppercase tracking-wide text-center">Dashboard</span>
+    </a>
+        <a href="scan.html" target="_blank" class="nav-item flex flex-col items-center gap-1 py-3 px-1 rounded-xl">
+      <span class="material-symbols-outlined text-[#bbc9cf]" style="font-size:19px;">biotech</span>
+      <span class="text-[8px] font-medium text-[#859399] uppercase tracking-wide text-center">Scan</span>
+    </a>
+    <a href="reports.html" target="_blank" class="nav-item flex flex-col items-center gap-1 py-3 px-1 rounded-xl">
+      <span class="material-symbols-outlined text-[#bbc9cf]" style="font-size:19px;">analytics</span>
+      <span class="text-[8px] font-medium text-[#859399] uppercase tracking-wide text-center">Reports</span>
+    </a>
+    <a href="ads_tracker.html" target="_blank" class="nav-item flex flex-col items-center gap-1 py-3 px-1 rounded-xl">
+      <span class="material-symbols-outlined text-[#bbc9cf]" style="font-size:19px;">target</span>
+      <span class="text-[8px] font-medium text-[#859399] uppercase tracking-wide text-center">Ads</span>
+    </a>
+    <a href="download_protection.html" target="_blank" class="nav-item flex flex-col items-center gap-1 py-3 px-1 rounded-xl">
+      <span class="material-symbols-outlined text-[#bbc9cf]" style="font-size:19px;">download</span>
+      <span class="text-[8px] font-medium text-[#859399] uppercase tracking-wide text-center">Downloads</span>
+    </a>
+    <a href="user_profile.html" target="_blank" class="nav-item flex flex-col items-center gap-1 py-3 px-1 rounded-xl">
+      <span class="material-symbols-outlined text-[#bbc9cf]" style="font-size:19px;">account_circle</span>
+      <span class="text-[8px] font-medium text-[#859399] uppercase tracking-wide text-center">Profile</span>
+    </a>
+    <a href="settings.html" target="_blank" class="nav-item flex flex-col items-center gap-1 py-3 px-1 rounded-xl">
+      <span class="material-symbols-outlined text-[#bbc9cf]" style="font-size:19px;">settings</span>
+      <span class="text-[8px] font-medium text-[#859399] uppercase tracking-wide text-center">Settings</span>
+    </a>
+  </div>
+</div>
+
+<!-- Quick Scan CTA -->
+<div class="px-4 pb-4">
+  <button id="quick-scan-btn"
+    class="flex items-center justify-center gap-2 w-full py-3 font-bold text-[11px] uppercase tracking-widest text-[#003543] bg-gradient-to-r from-[#00d2ff] to-[#47d6ff] rounded-xl hover:brightness-110 transition-all cursor-pointer"
+    style="box-shadow:0 0 20px rgba(0,210,255,0.3)">
+    <span class="material-symbols-outlined mat-fill text-[#003543]" style="font-size:16px;">bolt</span>
+    Run Quick Scan
+  </button>
+</div>
+
+<!-- Footer -->
+<div class="px-4 pb-3 flex items-center justify-between border-t border-white/5 pt-2">
+  <span class="text-[8px] text-[#859399]">v2.4.0 · Backend API</span>
+  <span class="text-[8px] font-bold text-[#2ae500]/70 uppercase tracking-widest">Sentinel AI</span>
+</div>
+
+<!-- Auth Overlay — shown on demand when user clicks Sign In -->
+<div id="auth-overlay" class="auth-overlay">
+  <div class="auth-overlay-card">
+    <div class="shield-icon">
+      <img src="icons/icon128.png" alt="Sentinel AI Logo" style="width:28px;height:28px;object-fit:contain;"/>
+    </div>
+    <h2 style="font-size:18px; font-weight:800; color:#fff; margin-bottom:6px;">Sign In Required</h2>
+    <p style="font-size:12px; color:rgba(133,147,153,0.7); margin-bottom:20px; line-height:1.5;">
+      Sign in to activate full Sentinel AI protection, including real-time scanning and threat intelligence.
+    </p>
+    <a href="login.html" id="overlay-login-btn" style="display:block; width:100%; padding:12px; border-radius:12px; background:linear-gradient(135deg, #00d2ff 0%, #7b2ff7 100%); color:#fff; font-weight:700; font-size:13px; text-decoration:none; text-align:center; box-shadow:0 4px 20px rgba(0,210,255,0.25); transition:all 0.3s; margin-bottom:10px;">
+      Sign In / Sign Up
+    </a>
+    <button id="overlay-close-btn" style="width:100%; padding:10px; border-radius:12px; border:1px solid rgba(255,255,255,0.1); background:transparent; color:rgba(133,147,153,0.7); font-size:12px; font-weight:600; cursor:pointer; font-family:'Inter',sans-serif; transition:all 0.2s;">
+      Continue without signing in
+    </button>
+  </div>
+</div>
+
+<script src="ui-common.js"></script>
+<script src="popup.js"></script>
+</body>
+</html>

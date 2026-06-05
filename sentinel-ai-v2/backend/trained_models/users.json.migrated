@@ -1,0 +1,21 @@
+{
+  "vinay.p906011@gmail.com": {
+    "email": "vinay.p906011@gmail.com",
+    "username": "Vinay P906011",
+    "provider": "password",
+    "password_salt": "5c125e399be8d5686de02d9fc503e9be",
+    "password_hash": "0602e082f75f9301fae0f8970f8cbc923bcb9a685effe4cc1da2f7fabdf1312f",
+    "created_at": 1777522231,
+    "updated_at": 1777522923,
+    "last_login": 1777522923
+  },
+  "vinay@test.com": {
+    "name": "Vinay P",
+    "password_hash": "$2b$12$cPvbkwzsVXAgwfHIcVtBEOQUHNHBzIKhKIHAz94XKGvFqL/zK4hhC",
+    "created_at": 1777526750,
+    "last_login": 1777527179,
+    "plan": "free",
+    "scans_total": 0,
+    "threats_blocked": 0
+  }
+}
